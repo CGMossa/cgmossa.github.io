@@ -39,7 +39,7 @@ pandoc "$build_dir/cv.md" -o "$typst_source" -t typst \
   -V phone-url="tel:+4525711342" \
   -V github="github.com/cgmossa" \
   -V linkedin="linkedin.com/in/cgmossa" \
-  -V personal-site="cgmossa.github.io" \
+  -V personal-site="ministats.dev" \
   -V orcid="0009-0007-9297-1523" \
   -V avatar="/static/images/mossa-avatar-normal.png"
 

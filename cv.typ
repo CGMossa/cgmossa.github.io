@@ -172,7 +172,7 @@
         contact-item([+45 25 71 13 42], url: "tel:+4525711342"),
         [Copenhagen, Denmark],
         contact-item(contact-with-icon("/static/icons/mail.svg", [#("mossa@a2-ai.com")]), url: "mailto:mossa@a2-ai.com"),
-        contact-item([cgmossa.github.io], url: "https://cgmossa.github.io"),
+        contact-item([ministats.dev], url: "https://ministats.dev"),
         contact-item(contact-with-icon("/static/icons/github.svg", [GitHub]), url: "https://github.com/cgmossa"),
         contact-item(contact-with-icon("/static/icons/linkedin.svg", [LinkedIn]), url: "https://linkedin.com/in/cgmossa"),
         contact-item(
