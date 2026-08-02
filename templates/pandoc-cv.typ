@@ -4,16 +4,12 @@
 // Do not edit the generated .typ file directly; edit the markdown and
 // rebuild via `just cv-pdf`.
 
-#import "@preview/fontawesome:0.6.0": *
-#import "@preview/linguify:0.5.0": *
-#import "@preview/scienceicons:0.1.0": orcid-icon
-
 $if(highlighting-definitions)$
 $highlighting-definitions$
 
 $endif$
 
-#let cv-font = "Avenir Next"
+#let cv-font = "DejaVu Sans"
 #let cv-accent = rgb("1f6f78")
 #let cv-link = rgb("6f42c1")
 #let cv-muted = rgb("57606a")
@@ -30,6 +26,8 @@ $endif$
 #set page(
   paper: "a4",
   margin: (x: 0.58in, y: 0.54in),
+  numbering: "1 / 1",
+  number-align: right,
 )
 #set document(author: "$author$", title: "$author$")
 #set smartquote(enabled: false)
@@ -38,7 +36,7 @@ $endif$
 #set list(indent: 0.72em, body-indent: 0.36em, spacing: 0.32em)
 
 #show link: set text(fill: cv-link)
-#show strong: set text(weight: 300)
+#show strong: set text(weight: 700)
 
 #show heading.where(level: 2): it => block(above: 0.7em, below: 0.32em)[
   #grid(
@@ -182,8 +180,7 @@ $endif$$if(personal-site)$        contact-item([$personal-site$], url: "https://
 $endif$$if(github)$        contact-item(contact-with-icon("/static/icons/github.svg", [GitHub]), url: "https://$github$"),
 $endif$$if(linkedin)$        contact-item(contact-with-icon("/static/icons/linkedin.svg", [LinkedIn]), url: "https://$linkedin$"),
 $endif$$if(orcid)$        contact-item(
-          [ORCID],
-          prefix: [#orcid-icon(color: cv-link, height: 0.95em)#h(0.18em)],
+          contact-with-icon("/static/icons/orcid.svg", [ORCID]),
           url: "https://orcid.org/$orcid$",
         ),
 $endif$        [],

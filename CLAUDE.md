@@ -11,7 +11,7 @@ just serve           # Live-reload dev server at http://127.0.0.1:1111 (alias: z
 just build           # Build site to public/ (gitignored)
 just check           # Validate links and config without building
 just cv-pdf          # Build cv.typ + static/cv.pdf from content/cv/_index.md
-just clean-cv-pdf    # Remove cv.typ, .build/, static/cv.pdf
+just clean-cv-pdf    # Remove .build/ and static/cv.pdf, but keep tracked cv.typ
 just markdownlint    # Lint content markdown
 just new-blog <slug> # Scaffold a new blog post draft
 ```
@@ -32,9 +32,10 @@ just new-blog <slug> # Scaffold a new blog post draft
   - `page.html`: Generic page
   - `404.html`: Custom 404
   - `tags/list.html`, `tags/single.html`: Tag taxonomy pages
-  - `pandoc-cv.typ`: Pandoc typst template wrapping `@preview/basic-resume:0.2.9` (used by `just cv-pdf`)
+  - `pandoc-cv.typ`: Self-contained Typst template used by `just cv-pdf`
   - `shortcodes/`: Zola shortcodes (`cv_entry`, `icon_link`, `skills`, `hero`, `project_card`)
 - `scripts/`:
+  - `build-cv.sh`: Shared local and CI entry point for generating and validating the PDF
   - `cv-shortcodes.lua`: Pandoc lua filter that rewrites Zola shortcodes into typst structure when generating the PDF
 - `sass/style.scss`: All styling (compiled by Zola)
 - `static/`: Static assets (images go in `static/images/`, icons in `static/icons/`). `static/cv.pdf` is generated and gitignored.
@@ -47,23 +48,24 @@ just new-blog <slug> # Scaffold a new blog post draft
 
 The CV PDF is regenerated on every push by GitHub Actions and locally via `just cv-pdf`. The flow:
 
-1. `sed` strips the TOML frontmatter and `<figure class="cv-margin-photo">…</figure>` blocks from `content/cv/_index.md` into `.build/cv.md`.
-2. `pandoc` converts `.build/cv.md` to `cv.typ` using `templates/pandoc-cv.typ` and `scripts/cv-shortcodes.lua`. The lua filter:
+1. `scripts/build-cv.sh` strips the TOML frontmatter and web-only margin photographs from `content/cv/_index.md` into `.build/cv.md`.
+2. `pandoc` converts `.build/cv.md` to `cv.typ` using `templates/pandoc-cv.typ` and `scripts/cv-shortcodes.lua`. The Lua filter:
    - Rewrites `{% cv_entry(title=…, org=…, meta=…) %}…{% end %}` and the inline `{{ cv_entry(...) }}` form into either `#edu(...)` (in Education), `#work(...)` (in Experience and Research Software), or a generic `### Title` + emphasised meta line.
-   - Wraps the Conferences section as a `#grid(columns: 2, ...)` and Coursework as `#grid(columns: 3, ...)` with smaller body text, one cell per `cv_entry`.
-   - Flattens the Links bullet list into a single `#align(center)[…]` line.
+   - Omits web-only sections and entries marked with `pdf="false"`, keeping the downloadable CV concise while the website remains comprehensive.
+   - Keeps the first three peer-reviewed publications and omits unpublished subsections from the PDF.
+   - Renders selected conference entries in a single-column grid.
    - Replaces the `{{ skills(list="…") }}` shortcode with one `#skill-chip("…")` call per item (helper defined in the typst template).
-   - Prefixes Online Learning items with platform icons (DataCamp, Exercism) using `static/icons/*.svg`.
    - Drops `<figure class="cv-margin-photo">` blocks that pandoc parses as raw HTML.
-   - Rewrites inline `{{ icon_link(...) }}` calls (e.g. inside the Links list) into plain markdown links.
-3. `typst compile --root . cv.typ static/cv.pdf` produces the PDF, which Zola serves at `/cv.pdf`.
+3. Typst compiles `cv.typ` to `static/cv.pdf`, which Zola serves at `/cv.pdf`.
+4. The build rejects CPR-like numbers, more than two pages, and nearly empty final pages.
 
 The pandoc typst template (`templates/pandoc-cv.typ`):
-- Imports `@preview/basic-resume:0.2.9` and uses its `resume`, `edu`, `work`, and `generic-two-by-two` helpers.
+- Is self-contained and uses local SVG icons, with no Typst preview-package dependencies.
 - Defines a `skill-chip(name)` helper used by the lua filter.
-- Sets the page header (cartoon avatar in a circular `box` on the first page only, gated by `#counter(page)`) before the basic-resume show rule, since typst needs the header before page 1 begins layout. All other style overrides (text size, smartquote, font fallback chain) are applied after the show rule so they cascade over basic-resume's defaults.
+- Sets the contact header, avatar, section hierarchy, entry layout, and page numbering.
+- Uses DejaVu Sans locally and in CI to keep pagination reproducible.
 
-The font fallback chain prefers `SF Pro Text` / `Inter` / `Helvetica Neue`. Locally the macOS Helvetica Neue picks up; CI falls back further.
+Both `just cv-pdf` and GitHub Actions call `scripts/build-cv.sh`. Do not duplicate the pipeline in workflow YAML.
 
 ## Adding a blog post
 
@@ -92,7 +94,7 @@ See `BLOG_GUIDE.md` for more detail.
 - Styling uses SCSS variables defined at the top of `sass/style.scss` (colours, fonts, max-width)
 - CV and Projects sections use raw HTML in Markdown for structured layout (`.cv-entry`, `.project-card` classes)
 - The nav highlights the active section via `current_path`
-- Config enables: smart punctuation, emoji rendering, lazy image loading, heading anchor links, tag taxonomy with feeds
+- Config enables: smart punctuation, emoji rendering, lazy image loading, heading anchor links, and tag taxonomy
 - Deployment is automatic on push to `main` via GitHub Actions
 - `public/` is generated build output and should never be edited or touched by the LLM
 

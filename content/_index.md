@@ -4,19 +4,19 @@ description = "Mossa Merhi Reimert builds research software, modelling tools, an
 +++
 
 {% hero(
-subtitle="Scientific Software Engineer · Researcher · Open-Source Maintainer"
+subtitle="Scientific Software Engineer · R/Rust · Statistical Modelling"
 ) %}
-R/Rust programmer and mathematical and statistical modeller. Senior
-Scientific Software Engineer at [**A2-Ai**](https://a2-ai.com).
+I build research software and open-source infrastructure that turn mathematical
+models and prototypes into systems people can run, inspect, and extend.
 {% end %}
 
 ## About
 
-I am Mossa Merhi Reimert, PhD. I am a developer, teacher, and researcher, and
-a core maintainer of
-[extendr](https://github.com/extendr/extendr), which bridges R and Rust.
-My research background is in epidemiological modelling, simulator-based
-inference, and spatial disease spread.
+I am a developer, teacher, and researcher with a PhD in Veterinary
+Epidemiology and an MSc in Statistics. I founded and maintain
+[extendr](https://github.com/extendr/extendr), which bridges R and Rust. My
+research background is in epidemiological modelling, simulator-based inference,
+and spatial disease spread.
 
 I build tooling and infrastructure that need to be technically rigorous,
 maintainable, and useful in practice. That includes open-source
@@ -36,18 +36,20 @@ Rust meetup. Father of two.
 
 ## Selected projects
 
-{% project_card(title="extendr", url_key="extendr", tags="Rust, R, FFI") %}
-Frictionless bindings between R and Rust. I am a core maintainer of the
-project and work on the broader tooling around the R-Rust bridge.
+{% project_card(
+title="extendr",
+url_key="extendr",
+tags="Rust, R, FFI",
+image="images/r_extendr_logo.png",
+image_alt="extendr logo"
+) %}
+Frictionless bindings between R and Rust. I founded the project and remain a
+core maintainer of the wider tooling around the R-Rust bridge.
 {% end %}
 
-{% project_card(
-title="miniextendr",
-url_key="miniextendr",
-tags="Rust, R, CRAN"
-) %}
-A Rust-R interoperability framework for building R packages with Rust backends,
-including ExternalPtr wrappers, ALTREP support, and CRAN-ready packaging.
+{% project_card(title="miniR", url_key="minir", tags="Rust, R, Interpreter") %}
+An R interpreter written in Rust with per-interpreter state, native C extension
+loading, and a growing compatibility corpus for real package code.
 {% end %}
 
 [More projects →](/projects/)

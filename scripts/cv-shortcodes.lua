@@ -65,6 +65,21 @@ local WORK_SECTIONS = {
   ["Conferences"] = true,
 }
 
+-- The website is the comprehensive CV. The generated PDF is a concise
+-- application document, so long reference sections stay web-only.
+local PDF_OMIT_SECTIONS = {
+  ["Teaching Portfolio"] = true,
+  ["Coursework"] = true,
+  ["Online Learning"] = true,
+  ["Personal"] = true,
+  ["Links"] = true,
+}
+
+local PDF_OMIT_SUBSECTIONS = {
+  ["Preprints and submitted"] = true,
+  ["In preparation"] = true,
+}
+
 local function entry_blocks(args, section)
   if section == "Education" then
     return { pandoc.RawBlock("typst", "\n" .. edu_call(args)) }
@@ -179,6 +194,9 @@ end
 function Pandoc(doc)
   local out = pandoc.List()
   local current_section = nil
+  local skip_section = false
+  local skip_subsection = false
+  local skip_entry = false
 
   -- Conferences: collect entries into grid cells and emit one #grid call.
   local conf_cells = pandoc.List()
@@ -248,12 +266,38 @@ function Pandoc(doc)
   while i <= #doc.blocks do
     local blk = doc.blocks[i]
 
+    if skip_entry then
+      if (blk.t == "Para" or blk.t == "Plain")
+          and match_block_end(as_text(blk)) then
+        skip_entry = false
+      end
+      goto next_block
+    end
+
+    if skip_section and not (blk.t == "Header" and blk.level == 2) then
+      goto next_block
+    end
+
+    if skip_subsection
+        and not (blk.t == "Header" and (blk.level == 2 or blk.level == 3)) then
+      goto next_block
+    end
+
     if blk.t == "Header" and blk.level == 3
         and current_section == "Publications" then
+      local subsection = pandoc.utils.stringify(blk)
+      skip_subsection = PDF_OMIT_SUBSECTIONS[subsection] or false
+      if skip_subsection then goto next_block end
       out:insert(blk)
       local nxt = doc.blocks[i + 1]
       if nxt and nxt.t == "BulletList" then
-        local typst = blocks_to_typst({ nxt })
+        local publication_list = nxt
+        if subsection == "Peer-reviewed" and #nxt.content > 3 then
+          local selected = pandoc.List()
+          for j = 1, 3 do selected:insert(nxt.content[j]) end
+          publication_list = pandoc.BulletList(selected)
+        end
+        local typst = blocks_to_typst({ publication_list })
         out:insert(pandoc.RawBlock(
           "typst",
           "\n#[#set list(spacing: 0.78em)\n#set par(leading: 0.62em)\n" .. typst .. "]"
@@ -264,6 +308,9 @@ function Pandoc(doc)
       if in_conferences then emit_conferences() end
       close_coursework()
       current_section = pandoc.utils.stringify(blk)
+      skip_section = PDF_OMIT_SECTIONS[current_section] or false
+      skip_subsection = false
+      if skip_section then goto next_block end
       out:insert(blk)
       if current_section == "Conferences" then
         in_conferences = true
@@ -342,9 +389,15 @@ function Pandoc(doc)
       place(pandoc.BulletList(new_items))
     elseif blk.t == "Para" or blk.t == "Plain" then
       local txt = as_text(blk)
-      local args_str = match_block_open(txt) or match_inline_call(txt)
+      local block_args_str = match_block_open(txt)
+      local inline_args_str = match_inline_call(txt)
+      local args_str = block_args_str or inline_args_str
       if args_str then
         local args = parse_args(args_str)
+        if args.pdf == "false" then
+          skip_entry = block_args_str ~= nil
+          goto next_block
+        end
         if in_coursework then
           flush_pending_course()
           local title, dates = split_title_dates(args.title or "")
@@ -383,6 +436,7 @@ function Pandoc(doc)
     else
       place(blk)
     end
+    ::next_block::
     i = i + 1
   end
   if in_conferences then emit_conferences() end

@@ -18,6 +18,16 @@
     {% else %}
     <h1>{{ section.title }}</h1>
     {% endif %}
+    {% if show_section_nav %}
+    <details class="section-mobile-nav">
+      <summary>Jump to section</summary>
+      <ul>
+        {% for heading in section.toc %}
+        <li><a href="{{ heading.permalink | safe }}">{{ heading.title }}</a></li>
+        {% endfor %}
+      </ul>
+    </details>
+    {% endif %}
     {{ section.content | safe }}
 
     {% if paginator is defined %}

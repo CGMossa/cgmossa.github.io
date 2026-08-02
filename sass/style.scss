@@ -479,6 +479,36 @@ pre {
   }
 }
 
+.section-mobile-nav {
+  margin: 0 0 1.5rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: $radius;
+  background: var(--surface);
+
+  summary {
+    cursor: pointer;
+    color: var(--primary);
+    font-weight: 600;
+  }
+
+  ul {
+    columns: 2;
+    list-style: none;
+    margin: 0.75rem 0 0;
+    padding: 0;
+  }
+
+  li {
+    break-inside: avoid;
+    margin-bottom: 0.35rem;
+  }
+
+  a {
+    font-size: 0.9rem;
+  }
+}
+
 .cv-margin-photo {
   display: none;
 }
@@ -516,7 +546,7 @@ pre {
   }
 }
 
-@media (min-width: 1320px) {
+@media (min-width: 1400px) {
   .section-layout.has-sidebar {
     position: relative;
   }
@@ -527,7 +557,11 @@ pre {
     top: calc(#{$nav-height} + 1.5rem);
     left: calc(50% + (#{$max-width} / 2) + 2rem);
     width: 220px;
+    max-height: calc(100vh - #{$nav-height} - 3rem);
+    overflow-y: auto;
   }
+
+  .section-mobile-nav { display: none; }
 
   .section-layout.has-left-rail .section-photos {
     display: block;
@@ -731,8 +765,21 @@ pre {
   }
   h3 {
     font-size: 1.1rem;
-    margin-bottom: 0.3rem;
+    margin-bottom: 0;
     a { font-weight: 600; }
+  }
+  .project-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.45rem;
+  }
+  .project-card-logo {
+    width: 54px;
+    height: 54px;
+    object-fit: contain;
+    flex: 0 0 auto;
   }
   p {
     font-family: $font-body;
@@ -839,10 +886,9 @@ pre {
   .content { padding: 1.5rem 1rem 3rem; }
   .cv-entry { padding-left: 0.75rem; }
 
-  .nav-toggle { display: block; }
+  .js .nav-toggle { display: block; }
 
   .nav-links {
-    display: none;
     flex-direction: column;
     gap: 0;
     position: absolute;
@@ -862,7 +908,11 @@ pre {
     }
   }
 
-  .nav-toggle.open + .nav-links {
+  .js .nav-links { display: none; }
+
+  .js .nav-toggle.open + .nav-links {
     display: flex;
   }
+
+  .section-mobile-nav ul { columns: 1; }
 }

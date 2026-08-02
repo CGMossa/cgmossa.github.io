@@ -33,7 +33,7 @@ updated = 2026-04-15  # show an "updated" date
 tags = ["rust", "r"]
 ```
 
-Note: tags won't render until you add a taxonomy template, but Zola will index them.
+Tag list and tag detail templates are already available in `templates/tags/`.
 
 ## 3. Write the post body
 
@@ -91,17 +91,21 @@ GitHub Actions builds and deploys automatically.
 
 ## Re-enable the blog section
 
-If the blog index page is disabled, update both of these settings:
+If the blog index page is disabled, update these settings:
 
 In `content/blog/_index.md`:
 
 ```toml
 render = true
+generate_feeds = true
 ```
 
-In `config.toml` under `[extra]`:
+In `config.toml`, enable the global feed and the blog UI:
 
 ```toml
+generate_feeds = true
+
+[extra]
 show_blog_ui = true
 ```
 

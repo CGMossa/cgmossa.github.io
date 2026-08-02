@@ -4,10 +4,10 @@ description = "Personal website of Mossa Merhi Reimert, researcher, developer, a
 default_language = "en"
 compile_sass = true
 minify_html = true
-generate_feeds = true
+generate_feeds = false
 feed_filenames = ["atom.xml"]
 feed_limit = 20
-taxonomies = [{ name = "tags", feed = true }]
+taxonomies = [{ name = "tags", feed = false }]
 
 [markdown]
 highlighting = { theme = "dracula", enabled = true }
@@ -22,6 +22,7 @@ internal_level = "warn"
 [extra]
 author = "Mossa Merhi Reimert"
 show_blog_ui = false
+contact_email = "mossa@a2-ai.com"
 
 [extra.social_links]
 github = "https://github.com/cgmossa"
@@ -30,7 +31,6 @@ linkedin = "https://www.linkedin.com/in/cgmossa"
 
 [extra.project_urls]
 extendr = "https://github.com/extendr/extendr"
-extendr_org = "https://github.com/extendr"
 miniextendr = "https://github.com/a2-ai/miniextendr"
 minir = "https://github.com/cgmossa/miniR"
 orcid = "https://orcid.org/0009-0007-9297-1523"

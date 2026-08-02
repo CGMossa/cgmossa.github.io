@@ -6,78 +6,23 @@ template = "section.html"
 
 ## Summary
 
-Senior Scientific Software Engineer at [A2-Ai](https://a2-ai.com). PhD in
-Veterinary Epidemiology and MSc in Statistics from the University of
-Copenhagen, with additional undergraduate degrees in Mathematics
-(statistics major) and Science & IT (computational physics). Over a decade of
-experience spanning statistical modelling, scientific computing, academic
-research, teaching, and software development. Core maintainer of
-[extendr](https://github.com/extendr/extendr) and active open-source
-contributor in the Rust and R ecosystems. Published in journals including the
-Journal of Theoretical Biology, JOSS, and Preventive Veterinary Medicine, and
-presented at international conferences in veterinary epidemiology, spatial
-modelling, and scientific computing.
+I am a Senior Scientific Software Engineer at [A2-Ai](https://a2-ai.com),
+working where statistical modelling, research software, and product
+engineering meet. I founded and maintain
+[extendr](https://github.com/extendr/extendr), the R/Rust bridge, and build
+open-source infrastructure that turns mathematical models and research
+prototypes into software other people can run, inspect, and extend. My
+background includes a PhD in Veterinary Epidemiology, an MSc in Statistics,
+and more than a decade of scientific computing, research, and teaching.
 
 ## Highlights
 
-- Build and maintain R and Rust tooling that needs to be fast, reliable, and
-  ready for real use
-- Bring a deep foundation in mathematics, probability theory, and statistics,
-  from measure theory and stochastic processes to Bayesian inference and causal
-  reasoning
-- Turn research questions into statistical models and then into maintainable
-  software
-- Develop disease-spread models across wildlife and livestock populations, with
-  work on spatial discretisation, surveillance, and control strategies
-- Work effectively across institutions, disciplines, and international
-  collaborations
-- Teach and communicate effectively across researchers, developers, and
-  students, from university courses to international conference talks
-
-## Education
-
-{% cv_entry(
-title="PhD in Veterinary Epidemiology",
-org="University of Copenhagen",
-meta="2019–2024"
-) %}
-
-- Modelled the spread of African Swine Fever between wild boar and domestic
-  pigs
-- Worked on simulator-based inference, ordinary differential equations, and
-  wildlife-livestock interface problems
-- Relevant coursework included epidemiology, spatial data analysis, network
-  analysis, and targeted maximum likelihood estimation
-
-{% end %}
-
-{{
-  cv_entry(
-    title="MSc in Statistics",
-    org="University of Copenhagen",
-    meta="2016–2018"
-  )
-}}
-
-{% cv_entry(
-title="BSc in Mathematics",
-org="University of Copenhagen",
-meta="2013–2015"
-) %}
-
-Statistics as study major.
-
-{% end %}
-
-{% cv_entry(
-title="BSc in Science and IT",
-org="University of Copenhagen",
-meta="2010–2013"
-) %}
-
-Specialisation in computational physics.
-
-{% end %}
+- Founded and maintain extendr and related R/Rust package infrastructure
+- Turn statistical and mathematical models into tested, maintainable software
+- Combine probability, statistics, and scientific computing with practical
+  engineering constraints
+- Communicate across researchers, developers, students, and international
+  collaborators
 
 ## Experience
 
@@ -88,10 +33,10 @@ org_key="a2ai",
 meta="2025–Present"
 ) %}
 
-- Build scientific software and technical workflows in domains where
-  modelling, data, and product constraints meet
-- Work across implementation, design, and collaboration boundaries to turn
-  prototype code into maintainable systems
+- Design scientific software that turns statistical and mathematical models
+  into maintainable product workflows
+- Translate research prototypes into tested, documented systems across
+  implementation, architecture, and cross-disciplinary collaboration
 
 {% end %}
 
@@ -144,8 +89,9 @@ meta="2021–2022"
 
 {% cv_entry(
 title="Lecturer / Researcher",
-org="Applied Science University of Amsterdam",
-meta="2018–2019"
+org="Amsterdam University of Applied Sciences",
+meta="2018–2019",
+pdf="false"
 ) %}
 
 - Conducted research in the Live Game Design project in collaboration with
@@ -157,7 +103,8 @@ meta="2018–2019"
 {% cv_entry(
 title="Student Developer",
 org="Inference Labs",
-meta="2016–2017"
+meta="2016–2017",
+pdf="false"
 ) %}
 
 - Developed a serious game in Unity3D and C# for teaching the PRINCE2
@@ -177,22 +124,26 @@ meta="2016–2017"
 {% cv_entry(
 title="Teaching Assistant",
 org="University of Copenhagen",
-meta="2011–2018"
+meta="2011–2018",
+pdf="false"
 ) %}
 
 - Held TA roles across a seven-year span (2011–2018), totalling roughly two
   years of cumulative teaching alongside studies and other work
-- Taught across databases and web programming, programming and problem
-  solving, data mining, statistics, numerical analysis, and modelling
-- Supported both undergraduate and graduate teaching, including theoretical
-  statistics
+- Taught courses in the Department of Mathematical Sciences and the Department
+  of Computer Science, including Databases and Web Programming, Programming
+  and Problem Solving, Databases and Data Mining, Statistical Models in the
+  Natural Sciences, Introduction to Numerical Analysis, Data Analysis,
+  Programming and Modelling, Statistics for Biochemists, and the graduate
+  course in Theoretical Statistics (see Teaching Portfolio for years)
 
 {% end %}
 
 {% cv_entry(
 title="Participant, Kod i Ferien",
 org="Danish Agency for Digitisation",
-meta="2011–2012"
+meta="2011–2012",
+pdf="false"
 ) %}
 
 - Participated twice in Kod i Ferien, a Danish programme comparable to Google
@@ -206,7 +157,8 @@ meta="2011–2012"
 {% cv_entry(
 title="Student Worker",
 org="Danish Science Factory",
-meta="2010–2013"
+meta="2010–2013",
+pdf="false"
 ) %}
 
 - Planned and executed meetings, conferences, and related events
@@ -218,9 +170,55 @@ meta="2010–2013"
   cv_entry(
     title="Sales Assistant",
     org="Netto / Dansk Supermarked",
-    meta="2010"
+    meta="2010",
+    pdf="false"
   )
 }}
+
+## Education
+
+{% cv_entry(
+title="PhD in Veterinary Epidemiology",
+org="University of Copenhagen",
+meta="2019–2024"
+) %}
+
+- Modelled the spread of African Swine Fever between wild boar and domestic
+  pigs
+- Worked on simulator-based inference, ordinary differential equations, and
+  wildlife-livestock interface problems
+
+{% end %}
+
+{{
+  cv_entry(
+    title="MSc in Statistics",
+    org="University of Copenhagen",
+    meta="2016–2018"
+  )
+}}
+
+{% cv_entry(
+title="BSc in Mathematics",
+org="University of Copenhagen",
+meta="2013–2015",
+pdf="false"
+) %}
+
+Statistics as study major.
+
+{% end %}
+
+{% cv_entry(
+title="BSc in Science and IT",
+org="University of Copenhagen",
+meta="2010–2013",
+pdf="false"
+) %}
+
+Specialisation in computational physics.
+
+{% end %}
 
 ## Publications
 
@@ -275,7 +273,7 @@ by an R Consortium ISC grant for modern OOP tooling.
 
 {% cv_entry(
 title="miniextendr",
-org="github.com/cgmossa/miniextendr",
+org="github.com/a2-ai/miniextendr",
 meta="Author · 2024–Present"
 ) %}
 
@@ -319,21 +317,34 @@ meta="Copenhagen · Spring 2025"
 {% end %}
 
 {% cv_entry(
+title="Trial Run, Rcpp for Veterinary Epidemiologists",
+org="University of Copenhagen",
+meta="Summer 2019"
+) %}
+
+- Co-taught two modules of an in-house trial run of an Rcpp short course for
+  veterinary epidemiologists
+
+{% end %}
+
+{% cv_entry(
 title="Teaching Assistant",
 org="University of Copenhagen",
 meta="2011–2018"
 ) %}
 
-Taught and supported a broad range of undergraduate and graduate courses in
-the Department of Mathematical Sciences and the Department of Computer
-Science, including:
+Taught and supported the following undergraduate and graduate courses in the
+Department of Mathematical Sciences and the Department of Computer Science:
 
-- Databases and web programming
-- Programming and problem solving
-- Data mining
-- Statistics 1 and 2 (theoretical statistics)
-- Numerical analysis
-- Modelling in science
+- **Databases and Web Programming** (2011)
+- **Programming and Problem Solving** (2012/2013, 2013/2014)
+- **Databases and Data Mining** (2013/2014)
+- **Statistical Models in the Natural Sciences** (2013)
+- **Introduction to Numerical Analysis** (2013)
+- **Data Analysis** (2014)
+- **Programming and Modelling** (2014/2015)
+- **Statistics for Biochemists** (2017)
+- **Theoretical Statistics** (graduate course, 2018)
 
 Responsibilities spanned exercise sessions, problem-set design, grading, and
 one-on-one student support. Roughly two years of cumulative TA work spread
@@ -347,7 +358,8 @@ across a seven-year span (2011–2018), held alongside studies and other roles.
 title="Typst Meetup Berlin 2026",
 org="Typst",
 org_key="typst",
-meta="Berlin · 28 February 2026 · 14:30 CET"
+meta="Berlin · 28 February 2026",
+pdf="false"
 ) %}
 
 Attended.
@@ -400,7 +412,8 @@ applied to animal health, public health, and food safety.
 {% cv_entry(
 title="ISVEE 16",
 org="Halifax, Canada",
-meta="7–12 August 2022"
+meta="7–12 August 2022",
+pdf="false"
 ) %}
 
 Oral presentation: "An ecological process-based model of wild boar." 16th
@@ -411,7 +424,8 @@ International Symposium of Veterinary Epidemiology and Economics.
 {% cv_entry(
 title="ModAH 2021",
 org="INRAE, Nantes, France",
-meta="2 July 2021 · Online"
+meta="2 July 2021 · Online",
+pdf="false"
 ) %}
 
 Talk: "Influence of ecological processes within disease models." Live
@@ -422,14 +436,15 @@ presentation (webinar). Modelling in Animal Health conference.
 {% cv_entry(
 title="Det 41. symposium i anvendt statistik",
 org="University of Copenhagen",
-meta="28–30 January 2019"
+meta="28–30 January 2019",
+pdf="false"
 ) %}
 
 Attended. [statistiksymposium.dk](https://www.statistiksymposium.dk/)
 
 {% end %}
 
-{% cv_entry(title="SAFJR 2019", meta="2019") %}
+{% cv_entry(title="SAFJR 2019", meta="2019", pdf="false") %}
 
 Attended.
 

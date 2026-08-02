@@ -8,4 +8,9 @@ public/
 .build/
 static/cv.pdf
 
+# Private or stale application artefacts. Keep these local and out of commits.
+/Application (LiveIntent) (1).zip
+/Mossa_CV_ITU.pdf
+/cv.pdf
+
 .DS_Store

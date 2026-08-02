@@ -40,25 +40,13 @@ jobs:
           sudo mv "typst-x86_64-unknown-linux-musl/typst" /usr/local/bin/
           rm -rf "typst-x86_64-unknown-linux-musl"
 
-      - name: Build CV PDF
+      - name: Install CV fonts and verification tools
         run: |
-          mkdir -p .build
-          sed -e '/^+++$/,/^+++$/d' \
-              -e '/<figure class="cv-margin-photo"/,/<\/figure>/d' \
-              content/cv/_index.md > .build/cv.md
-          pandoc .build/cv.md -o cv.typ -t typst \
-              --template=templates/pandoc-cv.typ \
-              --lua-filter=scripts/cv-shortcodes.lua \
-              --from=markdown-smart \
-              --standalone --wrap=none \
-              -V author="Mossa Merhi Reimert" \
-              -V location="Copenhagen, Denmark" \
-              -V email="mossa@a2-ai.com" \
-              -V github="github.com/cgmossa" \
-              -V linkedin="linkedin.com/in/cgmossa" \
-              -V personal-site="ministats.dev" \
-              -V avatar="/static/images/mossa-avatar-normal.png"
-          typst compile --root . cv.typ static/cv.pdf
+          sudo apt-get update
+          sudo apt-get install -y fonts-dejavu-core poppler-utils
+
+      - name: Build CV PDF
+        run: bash scripts/build-cv.sh
 
       - name: Build site
         run: zola build
