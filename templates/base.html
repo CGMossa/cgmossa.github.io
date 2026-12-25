@@ -19,10 +19,10 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="{{ get_url(path='favicon.png') }}" type="image/png">
-  <link rel="apple-touch-icon" href="{{ get_url(path='apple-touch-icon.png') }}">
-  <link rel="stylesheet" href="{{ get_url(path='style.css', cachebust=true) }}">
-  {% if has_posts %}<link rel="alternate" type="application/atom+xml" title="Blog" href="{{ get_url(path='blog/atom.xml') }}">{% endif %}
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="{{ get_url(path='style.css', cachebust=true) | replace(from=config.base_url, to="") }}">
+  {% if has_posts %}<link rel="alternate" type="application/atom+xml" title="Blog" href="/blog/atom.xml">{% endif %}
   <script>
     if (localStorage.theme) document.documentElement.dataset.theme = localStorage.theme;
   </script>
@@ -31,10 +31,10 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <nav aria-label="Main">
-      <a class="logo" href="{{ get_url(path='/') }}"{% if path == "/" %} aria-current="page"{% endif %}>Mossa</a>
-      <a href="{{ get_url(path='@/projects/_index.md') }}"{% if path == "/projects/" %} aria-current="page"{% endif %}>Projects</a>
-      {% if has_posts %}<a href="{{ get_url(path='@/blog/_index.md') }}"{% if path is starting_with(pat="/blog/") %} aria-current="page"{% endif %}>Blog</a>{% endif %}
-      <a href="{{ get_url(path='@/cv/_index.md') }}"{% if path == "/cv/" %} aria-current="page"{% endif %}>CV</a>
+      <a class="logo" href="/"{% if path == "/" %} aria-current="page"{% endif %}>Mossa</a>
+      <a href="/projects/"{% if path == "/projects/" %} aria-current="page"{% endif %}>Projects</a>
+      {% if has_posts %}<a href="/blog/"{% if path is starting_with(pat="/blog/") %} aria-current="page"{% endif %}>Blog</a>{% endif %}
+      <a href="/cv/"{% if path == "/cv/" %} aria-current="page"{% endif %}>CV</a>
     </nav>
     <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
       <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>

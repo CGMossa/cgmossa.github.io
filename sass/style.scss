@@ -172,11 +172,11 @@ pre {
 
 .cv {
   > header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }
-  > p, > ul:not(.entries) { max-width: 44rem; }
-  > h3 { margin: 2rem 0 0.75rem; }
+  > p, > ul:not(.entries) { max-width: 40rem; }
+  > .summary { max-width: 44rem; }
   // Everything that is not an entry lines up with the text of the entries.
   @media (min-width: 40.01rem) {
-    > p:not(.summary), > ul:not(.entries), > h3 { margin-left: 11.5rem; }
+    > p:not(.summary), > ul:not(.entries) { margin-left: 11.5rem; }
   }
 }
 .button {
@@ -188,7 +188,8 @@ pre {
   text-decoration: none;
   &:hover { background: color-mix(in oklab, var(--purple) 85%, var(--text)); }
 }
-.summary { font: 1.15rem/1.55 var(--serif); }
+.summary { font: 1.15rem/1.55 var(--serif); a { white-space: nowrap; } }
+.jump { display: flex; flex-wrap: wrap; gap: 0.2rem 1.25rem; font-size: 0.92rem; a { padding: 0.2rem 0; } }
 
 .entries { list-style: none; padding: 0; }
 .entry {
@@ -202,13 +203,12 @@ pre {
 
   > div { max-width: 40rem; }
   > div > :last-child { margin-bottom: 0; }
-  .when { color: var(--muted); font-size: 0.92rem; line-height: 1.5; font-variant-numeric: tabular-nums; }
+  .when { margin: 0; color: var(--muted); font-size: 0.92rem; line-height: 1.5; font-variant-numeric: tabular-nums; span { display: block; } }
   .org { margin: 0.1rem 0 0.4rem; color: var(--muted); }
   summary { cursor: pointer; width: max-content; color: var(--purple); }
   details ul { margin-top: 0.4rem; columns: 2; column-gap: 2rem; li { break-inside: avoid; } }
   figure { display: none; }
 }
-.papers { list-style: none; padding: 0; li + li { margin-top: 0.8rem; } }
 
 // The portraits sit in the left margin, where there is one.
 @media (min-width: 82rem) {
@@ -226,5 +226,6 @@ pre {
   main { padding-top: 1.75rem; }
   .site-header nav { gap: 1.1rem; }
   .entry { grid-template-columns: 1fr; }
+  .entry .when span { display: inline; &::before { content: '· '; } }
   .entry details ul { columns: 1; }
 }

@@ -3,53 +3,47 @@
 {# One entry in data/cv.toml: dates on the left, everything else on the right. #}
 {% component entry(e) %}
 <li class="entry">
-  <span class="when">{{ e?.when or "" }}</span>
+  <p class="when">{{ e?.when or "" }}{% if e?.where or e?.role %} <span>{{ e?.where or e.role }}</span>{% endif %}</p>
   <div>
     <h3>{{ e.title }}</h3>
-    {% if e?.org %}<p class="org">{% if e?.url %}<a href="{{ e.url }}">{{ e.org }}</a>{% else %}{{ e.org }}{% endif %}</p>{% endif %}
+    {% if e?.org %}<p class="org">{% if e?.link %}{{ e.org }}, <a href="{{ e.url }}">{{ e.link }}</a>{% elif e?.url %}<a href="{{ e.url }}">{{ e.org }}</a>{% else %}{{ e.org }}{% endif %}</p>{% endif %}
     {% if e?.note %}<p>{{ e.note | markdown(inline=true) | safe }}</p>{% endif %}
     {% if e?.points %}<ul>{% for p in e.points %}<li>{{ p | markdown(inline=true) | safe }}</li>{% endfor %}</ul>{% endif %}
     {% if e?.courses %}<details><summary>Courses</summary><ul>{% for c in e.courses %}<li>{{ c }}</li>{% endfor %}</ul></details>{% endif %}
   </div>
-  {% if e?.photo %}{% set img = resize_image(path=e.photo.src, width=360, op="fit_width", format="webp") %}<figure><img src="{{ img.url }}" alt="Portrait of Mossa" width="{{ img.width }}" height="{{ img.height }}" loading="lazy"><figcaption>{{ e.photo.caption }}</figcaption></figure>{% endif %}
+  {% if e?.photo %}{% set img = resize_image(path=e.photo.src, width=360, op="fit_width", format="webp", quality=80) %}<figure><img src="/processed_images/{{ img.url | split(pat="/") | last }}" alt="Portrait of Mossa" width="{{ img.width }}" height="{{ img.height }}" loading="lazy"><figcaption>{{ e.photo.caption }}</figcaption></figure>{% endif %}
 </li>
 {% endcomponent entry %}
-
-{% component paper(p) %}
-<li><strong>{{ p.title }}</strong>. {{ p.venue }}.{% if p?.note %} {{ p.note }}{% endif %}{% if p?.url %} <a href="{{ p.url }}">{{ p.link }}</a>{% endif %}</li>
-{% endcomponent paper %}
 
 {% block content %}
 {% set cv = load_data(path="data/cv.toml") %}
 <article class="cv">
   <header>
     <h1>{{ cv.contact.name }}</h1>
-    <a class="button" href="{{ get_url(path='cv.pdf') }}">Short version (PDF, 2 pages)</a>
+    <a class="button" href="/cv.pdf">Short version (PDF, 2 pages)</a>
   </header>
   <p class="summary">{{ cv.summary | markdown(inline=true) | safe }}</p>
 
   {% set sections = [
-    {"title": "Experience", "entries": cv.experience},
-    {"title": "Education", "entries": cv.education},
-    {"title": "Software", "entries": cv.software},
-    {"title": "Teaching", "entries": cv.teaching},
-    {"title": "Talks and conferences", "entries": cv.talks},
+    {"id": "experience", "title": "Experience", "entries": cv.experience},
+    {"id": "education", "title": "Education", "entries": cv.education},
+    {"id": "publications", "title": "Publications", "entries": cv.publications},
+    {"id": "preprints", "title": "Preprints and manuscripts", "entries": cv.preprints},
+    {"id": "software", "title": "Software", "entries": cv.software},
+    {"id": "teaching", "title": "Teaching", "entries": cv.teaching},
+    {"id": "talks", "title": "Talks and conferences", "entries": cv.talks},
+    {"id": "awards", "title": "Grants, roles, and awards", "entries": cv.recognition},
   ] %}
+  <nav class="jump" aria-label="Sections">
+    {% for s in sections %}<a href="#{{ s.id }}">{{ s.id | capitalize }}</a>{% endfor %}
+    <a href="#skills">Skills</a>
+  </nav>
   {% for s in sections %}
-  <h2 id="{{ s.title | slugify }}">{{ s.title }}</h2>
+  <h2 id="{{ s.id }}">{{ s.title }}</h2>
   <ul class="entries">
     {% for e in s.entries %}{{ <entry e={e} /> }}{% endfor %}
   </ul>
-  {% if s.title == "Education" %}
-  <h2 id="publications">Publications</h2>
-  <ul class="papers">{% for p in cv.publications %}{{ <paper p={p} /> }}{% endfor %}</ul>
-  <h3 id="preprints">Preprints and manuscripts</h3>
-  <ul class="papers">{% for p in cv.preprints %}{{ <paper p={p} /> }}{% endfor %}</ul>
-  {% endif %}
   {% endfor %}
-
-  <h2 id="recognition">Grants, roles, and awards</h2>
-  <ul>{% for r in cv.recognition %}<li>{{ r.text | markdown(inline=true) | safe }}</li>{% endfor %}</ul>
 
   <h2 id="skills">Skills</h2>
   <p>{{ cv.skills }}.</p>

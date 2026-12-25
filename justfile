@@ -15,7 +15,7 @@ build: cv-pdf
 
 # Build static/cv.pdf from data/cv.toml
 cv-pdf:
-    typst compile cv.typ static/cv.pdf
+    typst compile --ignore-system-fonts cv.typ static/cv.pdf
 
 # Run before you push: tool versions, the PDF, templates and internal links
 check: versions cv-pdf

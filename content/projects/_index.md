@@ -43,4 +43,4 @@ Where R's behaviour is absurd, miniR does something else and
 The research I did at the University of Copenhagen: how African swine fever moves
 between wild boar and domestic pigs, how PRRS moves between Danish pig herds, and
 how much the way you cut up a landscape changes the answer. The papers are on
-[my CV](@/cv/_index.md) and on [ORCID](https://orcid.org/0009-0007-9297-1523).
+[my CV](/cv/) and on [ORCID](https://orcid.org/0009-0007-9297-1523).

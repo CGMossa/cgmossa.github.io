@@ -9,6 +9,8 @@ Mossa Merhi Reimert's personal website. Read `README.md` first: it has the comma
 - `cv.typ` fails to compile if the CV is over two pages or if the data contains something shaped like a CPR number.
 - Zola 0.23 has no shortcodes. Reusable markup is a Tera 2 component, as in `templates/cv.html`.
 - The Blog link appears once `content/blog/` has a published post.
+- Links and assets within the site are root-relative (`/cv/`), because two domains serve the same pages. Keep `get_url` for what must be absolute, like the `og:` tags.
+- The PDF uses Libertinus Serif, which is built into Typst, so CI needs no fonts.
 - `versions.env` pins Zola and Typst for CI. Change it when the local versions move.
 - `public/` is build output. Don't edit it. To test a build, use `zola build --output-dir <somewhere else>`.
 

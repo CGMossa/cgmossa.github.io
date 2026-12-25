@@ -18,7 +18,7 @@ my own take on the same problem, and I'm building
 much of CRAN it can run. By day I'm a Senior Scientific Software Engineer at
 [A2-Ai](https://a2-ai.com).
 
-There's more about each of them under [projects](@/projects/_index.md).
+There's more about each of them under [projects](/projects/).
 
 ## Everything else
 
