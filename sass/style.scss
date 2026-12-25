@@ -261,8 +261,6 @@ main { flex: 1; width: 100%; max-width: var(--column); margin: 0 auto; padding: 
 .entry {
   position: relative;
   margin-bottom: 1.5rem;
-  padding-left: 1rem;
-  border-left: 3px solid var(--accent);
   font-size: 0.95rem;
 
   h3 { font-size: 1.05rem; margin-bottom: 0.15rem; }
@@ -338,6 +336,5 @@ nav.toc { display: none; }
   .hero > div { grid-column: 1 / -1; grid-row: 3; }
   .hero h1 { grid-column: 1; align-self: center; margin: 0; }
   .hero .avatar { grid-row: 1; grid-column: 2; }
-  .entry { padding-left: 0.75rem; }
 }
 @media (max-width: 400px) { .nav-links [href='/'] { display: none; } }

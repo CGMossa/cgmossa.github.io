@@ -30,7 +30,7 @@
 )
 #show heading.where(level: 3): it => block(above: 1.4em, below: 0.9em, sticky: true, text(font: serif, size: 11pt, weight: 700, fill: purple, it.body))
 
-#let entry(e) = block(width: 100%, above: 1.25em, breakable: false, stroke: (left: 2pt + blue), inset: (left: 0.35cm, y: 1pt), {
+#let entry(e) = block(width: 100%, above: 1.25em, breakable: false, {
   grid(
     columns: (1fr, auto),
     column-gutter: 1em,

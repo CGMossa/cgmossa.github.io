@@ -24,7 +24,7 @@ Mossa Merhi Reimert's personal website. Read `README.md` first: it has the comma
 
 ## Leave alone
 
-- The layout: sticky header, hero with buttons, project cards, and on the CV the contents list at the side, the blue bar along each entry, and the skill chips. It was redesigned once and Mossa wanted it back. Improve details, but don't replace it unasked.
-- The look of the two PDFs, which Mossa asked to be pretty: the purple sidebar with the avatar in the software CV, and the website's blue bars and purple headings in the academic one.
+- The layout: sticky header, hero with buttons, project cards, and on the CV the contents list at the side and the skill chips. It was redesigned once and Mossa wanted it back. Improve details, but don't replace it unasked. The blue bars along the CV entries are gone because Mossa didn't like them.
+- The look of the two PDFs, which Mossa asked to be pretty: the purple sidebar with the avatar in the software CV, and the website's purple headings in the academic one.
 - `ministats.dev` is a real domain. Netlify proxies it to GitHub Pages (`netlify.toml`), and it is the site link in the PDF. `base_url` stays `https://cgmossa.github.io`.
 - The arXiv link in `data/cv.toml` points at v2 on purpose. Later versions have a different title and author list.
