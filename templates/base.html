@@ -24,21 +24,26 @@
   <link rel="stylesheet" href="{{ get_url(path='style.css', cachebust=true) | replace(from=config.base_url, to="") }}">
   {% if has_posts %}<link rel="alternate" type="application/atom+xml" title="Blog" href="/blog/atom.xml">{% endif %}
   <script>
-    if (localStorage.theme) document.documentElement.dataset.theme = localStorage.theme;
+    document.documentElement.dataset.theme = localStorage.theme ||
+      (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
   </script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="site-header">
-    <nav aria-label="Main">
-      <a class="logo" href="/"{% if path == "/" %} aria-current="page"{% endif %}>Mossa</a>
-      <a href="/projects/"{% if path == "/projects/" %} aria-current="page"{% endif %}>Projects</a>
-      {% if has_posts %}<a href="/blog/"{% if path is starting_with(pat="/blog/") %} aria-current="page"{% endif %}>Blog</a>{% endif %}
-      <a href="/cv/"{% if path == "/cv/" %} aria-current="page"{% endif %}>CV</a>
-    </nav>
-    <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
-      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
-    </button>
+  <header class="site-nav">
+    <div class="nav-inner">
+      <a class="nav-logo" href="/">Mossa</a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="/"{% if path == "/" %} aria-current="page"{% endif %}>Home</a>
+        <a href="/cv/"{% if path == "/cv/" %} aria-current="page"{% endif %}>CV</a>
+        <a href="/projects/"{% if path == "/projects/" %} aria-current="page"{% endif %}>Projects</a>
+        {% if has_posts %}<a href="/blog/"{% if path is starting_with(pat="/blog/") %} aria-current="page"{% endif %}>Blog</a>{% endif %}
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      </button>
+    </div>
   </header>
 
   <main id="main">
@@ -46,17 +51,18 @@
   </main>
 
   <footer class="site-footer">
-    <a href="mailto:{{ config.extra.email }}">Email</a>
-    <a href="{{ config.extra.github }}">GitHub</a>
-    <a href="{{ config.extra.orcid }}">ORCID</a>
-    <a href="{{ config.extra.linkedin }}">LinkedIn</a>
+    <div class="footer-links">
+      <a class="icon-link" href="mailto:{{ config.extra.email }}"><img class="link-icon" src="/icons/mail.svg" alt="">Email</a>
+      <a class="icon-link" href="{{ config.extra.github }}"><img class="link-icon" src="/icons/github.svg" alt="">GitHub</a>
+      <a class="icon-link" href="{{ config.extra.orcid }}"><img class="link-icon" src="/icons/orcid.svg" alt="">ORCID</a>
+      <a class="icon-link" href="{{ config.extra.linkedin }}"><img class="link-icon" src="/icons/linkedin.svg" alt="">LinkedIn</a>
+    </div>
+    <p>&copy; {{ now() | date(format="%Y") }} {{ config.title }}</p>
   </footer>
   <script>
     document.querySelector('.theme-toggle').addEventListener('click', function () {
       var root = document.documentElement;
-      var dark = getComputedStyle(root).colorScheme === 'dark' ||
-        (!root.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches);
-      root.dataset.theme = localStorage.theme = dark ? 'light' : 'dark';
+      root.dataset.theme = localStorage.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
     });
   </script>
 </body>

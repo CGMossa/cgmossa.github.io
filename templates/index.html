@@ -3,15 +3,30 @@
 {% block title %}{{ config.title }}{% endblock %}
 
 {% block content %}
-<article class="prose home">
-  <header>
-    <h1>{{ config.title }}</h1>
-    {# Press and hold it. #}
-    <span class="avatar">
-      <img src="/images/mossa-avatar-normal.png" alt="Cartoon of Mossa" width="140" height="140">
-      <img src="/images/mossa-avatar-active.png" alt="" width="140" height="140">
-    </span>
-  </header>
+<section class="hero">
+  <h1>{{ config.title }}</h1>
+  <div>
+    <p class="hero-subtitle">{{ section.extra.subtitle }}</p>
+    <div class="hero-summary">{{ section.extra.intro | markdown | safe }}</div>
+    <div class="hero-links">
+      <a class="btn" href="/projects/">View projects</a>
+      <a class="btn btn-outline" href="/cv.pdf">Download CV</a>
+      <a class="btn btn-outline" href="{{ config.extra.github }}">GitHub</a>
+    </div>
+  </div>
+  {# Press and hold it. #}
+  <span class="avatar">
+    <img src="/images/mossa-avatar-normal.png" alt="Cartoon of Mossa" width="140" height="140">
+    <img src="/images/mossa-avatar-active.png" alt="" width="140" height="140">
+  </span>
+</section>
+
+<div class="home">
   {{ section.content | safe }}
-</article>
+
+  <h2>Selected projects</h2>
+  {% set data = load_data(path="data/projects.toml") %}
+  {% for p in data.projects %}{% if p?.short %}{{ <card p={p} text={p.short} /> }}{% endif %}{% endfor %}
+  <p><a href="/projects/">More projects &rarr;</a></p>
+</div>
 {% endblock %}

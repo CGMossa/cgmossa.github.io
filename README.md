@@ -14,8 +14,9 @@ just links     # try the external links too
 |---|---|
 | The CV, both the page and the PDF | `data/cv.toml` |
 | The front page | `content/_index.md` |
-| Projects | `content/projects/_index.md` |
+| Projects | `data/projects.toml` |
 | How the CV page or the PDF looks | `templates/cv.html` or `cv.typ` |
+| The contents list next to the CV | `templates/cv.html` |
 | Colours and layout | `sass/style.scss` |
 
 `pdf = false` on a CV entry keeps it on the website and out of the PDF. The PDF fails to build if it is longer than two pages.

@@ -1,52 +1,80 @@
 {% extends "base.html" %}
 
-{# One entry in data/cv.toml: dates on the left, everything else on the right. #}
+{# One entry in data/cv.toml. #}
 {% component entry(e) %}
-<li class="entry">
-  <p class="when">{{ e?.when or "" }}{% if e?.where or e?.role %} <span>{{ e?.where or e.role }}</span>{% endif %}</p>
-  <div>
-    <h3>{{ e.title }}</h3>
-    {% if e?.org %}<p class="org">{% if e?.link %}{{ e.org }}, <a href="{{ e.url }}">{{ e.link }}</a>{% elif e?.url %}<a href="{{ e.url }}">{{ e.org }}</a>{% else %}{{ e.org }}{% endif %}</p>{% endif %}
-    {% if e?.note %}<p>{{ e.note | markdown(inline=true) | safe }}</p>{% endif %}
-    {% if e?.points %}<ul>{% for p in e.points %}<li>{{ p | markdown(inline=true) | safe }}</li>{% endfor %}</ul>{% endif %}
-    {% if e?.courses %}<details><summary>Courses</summary><ul>{% for c in e.courses %}<li>{{ c }}</li>{% endfor %}</ul></details>{% endif %}
-  </div>
+<section class="entry">
+  <h3>{{ e.title }}</h3>
+  <p class="meta">
+    {%- if e?.org %}{% if e?.url %}<a href="{{ e.url }}">{{ e.org }}</a>{% else %}<span>{{ e.org }}</span>{% endif %}{% endif %}
+    {%- for x in [e?.role or "", e?.where or "", e?.when or ""] %}{% if x %}<span>{{ x }}</span>{% endif %}{% endfor -%}
+  </p>
+  {% if e?.note %}<p>{{ e.note | markdown(inline=true) | safe }}</p>{% endif %}
+  {% if e?.points %}<ul>{% for p in e.points %}<li>{{ p | markdown(inline=true) | safe }}</li>{% endfor %}</ul>{% endif %}
+  {% if e?.courses %}<details><summary>Show courses</summary><ul>{% for c in e.courses %}<li>{{ c }}</li>{% endfor %}</ul></details>{% endif %}
   {% if e?.photo %}{% set img = resize_image(path=e.photo.src, width=360, op="fit_width", format="webp", quality=80) %}<figure><img src="/processed_images/{{ img.url | split(pat="/") | last }}" alt="Portrait of Mossa" width="{{ img.width }}" height="{{ img.height }}" loading="lazy"><figcaption>{{ e.photo.caption }}</figcaption></figure>{% endif %}
-</li>
+</section>
 {% endcomponent entry %}
+
+{% component papers(list) %}
+<ul>
+  {% for p in list %}<li><strong>{{ p.title }}</strong>{% if p?.when %} ({{ p.when }}){% endif %}. <em>{{ p.org }}.</em>{% if p?.link %} <a href="{{ p.url }}">{{ p.link }}</a>{% endif %}{% if p?.note %} {{ p.note | markdown(inline=true) | safe }}{% endif %}</li>{% endfor %}
+</ul>
+{% endcomponent papers %}
 
 {% block content %}
 {% set cv = load_data(path="data/cv.toml") %}
+{% set toc %}
+<ul>
+  <li><a href="#summary">Summary</a></li>
+  <li><a href="#experience">Experience</a></li>
+  <li><a href="#education">Education</a></li>
+  <li><a href="#publications">Publications</a></li>
+  <li><a href="#software">Software</a></li>
+  <li><a href="#teaching">Teaching</a></li>
+  <li><a href="#talks">Talks and conferences</a></li>
+  <li><a href="#awards">Grants, roles, and awards</a></li>
+  <li><a href="#skills">Skills</a></li>
+  <li><a href="#online">Online courses</a></li>
+  <li><a href="#outside">Outside work</a></li>
+</ul>
+{% endset %}
+<nav class="toc" aria-label="Sections">{{ toc | safe }}</nav>
 <article class="cv">
   <header>
-    <h1>{{ cv.contact.name }}</h1>
-    <a class="button" href="/cv.pdf">Short version (PDF, 2 pages)</a>
+    <h1>{{ section.title }}</h1>
+    <a class="cv-download" href="/cv.pdf" aria-label="Download the CV as a PDF"><img class="link-icon" src="/icons/pdf.svg" alt="" width="54" height="54"></a>
   </header>
-  <p class="summary">{{ cv.summary | markdown(inline=true) | safe }}</p>
+  <details class="toc"><summary>Jump to section</summary>{{ toc | safe }}</details>
 
-  {% set sections = [
-    {"id": "experience", "title": "Experience", "entries": cv.experience},
-    {"id": "education", "title": "Education", "entries": cv.education},
-    {"id": "publications", "title": "Publications", "entries": cv.publications},
-    {"id": "preprints", "title": "Preprints and manuscripts", "entries": cv.preprints},
-    {"id": "software", "title": "Software", "entries": cv.software},
-    {"id": "teaching", "title": "Teaching", "entries": cv.teaching},
-    {"id": "talks", "title": "Talks and conferences", "entries": cv.talks},
-    {"id": "awards", "title": "Grants, roles, and awards", "entries": cv.recognition},
-  ] %}
-  <nav class="jump" aria-label="Sections">
-    {% for s in sections %}<a href="#{{ s.id }}">{{ s.id | capitalize }}</a>{% endfor %}
-    <a href="#skills">Skills</a>
-  </nav>
-  {% for s in sections %}
-  <h2 id="{{ s.id }}">{{ s.title }}</h2>
-  <ul class="entries">
-    {% for e in s.entries %}{{ <entry e={e} /> }}{% endfor %}
-  </ul>
-  {% endfor %}
+  <h2 id="summary">Summary</h2>
+  <p>{{ cv.summary | markdown(inline=true) | safe }}</p>
+
+  <h2 id="experience">Experience</h2>
+  {% for e in cv.experience %}{{ <entry e={e} /> }}{% endfor %}
+
+  <h2 id="education">Education</h2>
+  {% for e in cv.education %}{{ <entry e={e} /> }}{% endfor %}
+
+  <h2 id="publications">Publications</h2>
+  <h3>Peer-reviewed</h3>
+  {{ <papers list={cv.publications} /> }}
+  <h3 id="preprints">Preprints and manuscripts</h3>
+  {{ <papers list={cv.preprints} /> }}
+
+  <h2 id="software">Software</h2>
+  {% for e in cv.software %}{{ <entry e={e} /> }}{% endfor %}
+
+  <h2 id="teaching">Teaching</h2>
+  {% for e in cv.teaching %}{{ <entry e={e} /> }}{% endfor %}
+
+  <h2 id="talks">Talks and conferences</h2>
+  {% for e in cv.talks %}{{ <entry e={e} /> }}{% endfor %}
+
+  <h2 id="awards">Grants, roles, and awards</h2>
+  {% for e in cv.recognition %}{{ <entry e={e} /> }}{% endfor %}
 
   <h2 id="skills">Skills</h2>
-  <p>{{ cv.skills }}.</p>
+  <div class="chips">{% for s in cv.skills | split(pat=", ") %}<span>{{ s }}</span>{% endfor %}</div>
 
   <h2 id="online">Online courses</h2>
   <ul>{% for o in cv.online %}<li>{{ o.text | markdown(inline=true) | safe }}</li>{% endfor %}</ul>

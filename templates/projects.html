@@ -1,8 +1,21 @@
 {% extends "base.html" %}
 
+{# One project in data/projects.toml. The front page uses this too. #}
+{% component card(p, text) %}
+<section class="card">
+  <header>
+    <h3>{% if p?.url %}<a href="{{ p.url }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</h3>
+    {% if p?.logo %}<img src="{{ p.logo }}" alt="{{ p.title }} logo" width="54" height="54">{% endif %}
+  </header>
+  {{ text | markdown | safe }}
+  <div class="tags">{% for t in p.tags %}<span>{{ t }}</span>{% endfor %}</div>
+</section>
+{% endcomponent card %}
+
 {% block content %}
-<article class="prose projects">
+<div class="page">
   <h1>{{ section.title }}</h1>
-  {{ section.content | safe }}
-</article>
+  {% set data = load_data(path="data/projects.toml") %}
+  {% for p in data.projects %}{{ <card p={p} text={p.text} /> }}{% endfor %}
+</div>
 {% endblock %}

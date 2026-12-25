@@ -39,7 +39,7 @@
   source.slice(end)
 }
 
-// Dates and places on the left, everything else on the right, as on the website.
+// Dates and places on the left, everything else on the right.
 #let row(left, right) = block(above: 0.95em, breakable: false, grid(
   columns: (2.9cm, 1fr), column-gutter: 0.4cm,
   { set par(leading: 0.45em); text(size: 9.5pt, fill: muted, left) },

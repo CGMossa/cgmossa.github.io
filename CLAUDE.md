@@ -6,6 +6,7 @@ Mossa Merhi Reimert's personal website. Read `README.md` first: it has the comma
 
 - `data/cv.toml` is the only place CV facts live. `templates/cv.html` and `cv.typ` both read it. Never put CV text in either of them.
 - Text fields in `data/cv.toml` take links, bold, italic, and code. `cv.typ` has its own small parser for those (`md`), so nothing else works in the PDF.
+- `data/projects.toml` holds the project cards. Entries with a `short` text are on the front page too.
 - `cv.typ` fails to compile if the CV is over two pages or if the data contains something shaped like a CPR number.
 - Zola 0.23 has no shortcodes. Reusable markup is a Tera 2 component, as in `templates/cv.html`.
 - The Blog link appears once `content/blog/` has a published post.
@@ -23,5 +24,6 @@ Mossa Merhi Reimert's personal website. Read `README.md` first: it has the comma
 
 ## Leave alone
 
+- The layout: sticky header, hero with buttons, project cards, and on the CV the contents list at the side, the blue bar along each entry, and the skill chips. It was redesigned once and Mossa wanted it back. Improve details, but don't replace it unasked.
 - `ministats.dev` is a real domain. Netlify proxies it to GitHub Pages (`netlify.toml`), and it is the site link in the PDF. `base_url` stays `https://cgmossa.github.io`.
 - The arXiv link in `data/cv.toml` points at v2 on purpose. Later versions have a different title and author list.

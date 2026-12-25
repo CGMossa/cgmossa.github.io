@@ -32,7 +32,6 @@ points = [
   "Build scientific software out of statistical and mathematical models",
   "Take research prototypes and turn them into tested, documented software",
 ]
-photo = { src = "images/mossa-portrait-2024.png", caption = "c. 2024" }
 
 [[experience]]
 title = "Postdoctoral Researcher"
@@ -42,6 +41,7 @@ points = [
   "Modelled how disease spreads, how to monitor and control it, and the economics of doing so",
   "Wrote modelling software and R packages for applied epidemiology",
 ]
+photo = { src = "images/mossa-portrait-2024.png", caption = "c. 2024" }
 
 [[experience]]
 title = "Research Assistant"
@@ -340,7 +340,6 @@ url = "https://blog.bioconductor.org/posts/2025-07-09-developers-forum-july28/"
 when = "28 July 2025"
 where = "Online"
 note = "The extendr part, 40 minutes."
-pdf = false
 
 [[talks]]
 title = "Cascadia R Conf 2025"

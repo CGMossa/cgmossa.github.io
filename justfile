@@ -7,7 +7,7 @@ default:
 
 # Live-reload dev server at http://127.0.0.1:1111
 serve: cv-pdf
-    zola serve
+    zola serve --extra-watch-path data
 
 # Build the PDF and the site into public/
 build: cv-pdf
@@ -24,8 +24,8 @@ check: versions cv-pdf
 # Try the external links. Publishers often answer 403 to scripts, so open those yourself.
 links:
     zola check
-    @echo "Links in data/cv.toml that did not answer 200:"
-    @grep -oE 'https?://[^") ]+' data/cv.toml | sort -u | xargs -P 8 -I{} curl -sL -o /dev/null -m 20 -w '%{http_code} {}\n' {} | grep -v '^200' || echo none
+    @echo "Links in data/ that did not answer 200:"
+    @grep -ohE 'https?://[^") ]+' data/*.toml | sort -u | xargs -P 8 -I{} curl -sL -o /dev/null -m 20 -w '%{http_code} {}\n' {} | grep -v '^200' || echo none
 
 # Compare your Zola and Typst with the versions CI uses
 versions:
