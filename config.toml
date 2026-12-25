@@ -1,43 +1,25 @@
 base_url = "https://cgmossa.github.io"
 title = "Mossa Merhi Reimert"
-description = "Personal website of Mossa Merhi Reimert, researcher, developer, and open-source maintainer"
+description = "Mossa Merhi Reimert writes scientific software in R and Rust, and helps maintain extendr."
 default_language = "en"
 compile_sass = true
 minify_html = true
-generate_feeds = false
-feed_filenames = ["atom.xml"]
-feed_limit = 20
-taxonomies = [{ name = "tags", feed = false }]
 
 [markdown]
-highlighting = { theme = "dracula", enabled = true }
 smart_punctuation = true
 render_emoji = true
 lazy_async_image = true
 insert_anchor_links = "heading"
 
+[markdown.highlighting]
+theme = "dracula"
+
 [link_checker]
-internal_level = "warn"
+internal_level = "error"
+skip_prefixes = ["https://orcid.org/"] # refuses automated checks
 
 [extra]
-author = "Mossa Merhi Reimert"
-show_blog_ui = false
-contact_email = "mossa@a2-ai.com"
-
-[extra.social_links]
+email = "mossa@a2-ai.com"
 github = "https://github.com/cgmossa"
 orcid = "https://orcid.org/0009-0007-9297-1523"
 linkedin = "https://www.linkedin.com/in/cgmossa"
-
-[extra.project_urls]
-extendr = "https://github.com/extendr/extendr"
-miniextendr = "https://github.com/a2-ai/miniextendr"
-minir = "https://github.com/cgmossa/miniR"
-orcid = "https://orcid.org/0009-0007-9297-1523"
-
-[extra.org_urls]
-a2ai = "https://a2-ai.com"
-dis = "https://dis.dk/"
-typst = "https://typst.app"
-cascadia = "https://cascadiarconf.org/2025/"
-scientific_computing_rs = "https://scientificcomputing.rs"

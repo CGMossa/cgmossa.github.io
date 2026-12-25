@@ -1,11 +1,8 @@
 +++
 title = "Blog"
-description = "Posts and notes."
+description = "Posts by Mossa Merhi Reimert."
 sort_by = "date"
-paginate_by = 10
-page_template = "blog-page.html"
-render = false
-generate_feeds = false
+template = "blog.html"
+page_template = "post.html"
+generate_feeds = true
 +++
-
-Posts and notes.

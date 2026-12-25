@@ -1,27 +1,17 @@
 {% extends "base.html" %}
 
-{% block content %}
-<div class="home-content">
-{{ section.content | safe }}
-</div>
+{% block title %}{{ config.title }}{% endblock %}
 
-{% if config.extra.show_blog_ui | default(value=true) %}
-<section class="home-section">
-  <h2>Blog</h2>
-  {% set blog = get_section(path="blog/_index.md") %}
-  {% if blog.pages | length > 0 %}
-  <ul class="post-list">
-    {% for page in blog.pages | slice(end=5) %}
-    <li>
-      <a href="{{ page.permalink }}">{{ page.title }}</a>
-      <time>{{ page.date | date(format="%b %d, %Y") }}</time>
-    </li>
-    {% endfor %}
-  </ul>
-  <a href="{{ get_url(path='@/blog/_index.md') }}" class="read-more">All posts &rarr;</a>
-  {% else %}
-  <p class="muted">No posts yet.</p>
-  {% endif %}
-</section>
-{% endif %}
+{% block content %}
+<article class="prose home">
+  <header>
+    <h1>{{ config.title }}</h1>
+    {# Press and hold it. #}
+    <span class="avatar">
+      <img src="{{ get_url(path='images/mossa-avatar-normal.png') }}" alt="Cartoon of Mossa" width="140" height="140">
+      <img src="{{ get_url(path='images/mossa-avatar-active.png') }}" alt="" width="140" height="140">
+    </span>
+  </header>
+  {{ section.content | safe }}
+</article>
 {% endblock %}

@@ -1,55 +1,32 @@
 +++
 title = "Home"
-description = "Mossa Merhi Reimert builds research software, modelling tools, and open-source R/Rust infrastructure."
 +++
 
-{% hero(
-subtitle="Scientific Software Engineer · R/Rust · Statistical Modelling"
-) %}
-I build research software and open-source infrastructure that turn mathematical
-models and prototypes into systems people can run, inspect, and extend.
-{% end %}
+I write software for scientists, mostly in R and Rust. Before that I did a PhD
+on how African swine fever spreads between wild boar and domestic pigs.
 
-## About
+Developer, teacher, researcher: I've worn all three hats and enjoy the overlap
+between them. I'm a collaborator first, and I like solving specific problems in
+other people's fields.
 
-I am a developer, teacher, and researcher with a PhD in Veterinary
-Epidemiology and an MSc in Statistics. I founded and maintain
-[extendr](https://github.com/extendr/extendr), which bridges R and Rust. My
-research background is in epidemiological modelling, simulator-based inference,
-and spatial disease spread.
+## What I work on
 
-I build tooling and infrastructure that need to be technically rigorous,
-maintainable, and useful in practice. That includes open-source
-maintainership, research software, and the work of turning prototype code into
-systems other people can run, inspect, and extend, often in international and
-cross-disciplinary settings.
+I'm a core maintainer of [extendr](https://extendr.rs), which lets you write R
+packages in Rust. I also wrote [miniextendr](https://a2-ai.github.io/miniextendr/),
+my own take on the same problem, and I'm building
+[miniR](https://cgmossa.github.io/miniR/), an R interpreter in Rust, to see how
+much of CRAN it can run. By day I'm a Senior Scientific Software Engineer at
+[A2-Ai](https://a2-ai.com).
 
-## Current work
+There's more about each of them under [projects](@/projects/_index.md).
 
-At [A2-Ai](https://a2-ai.com) I build scientific software in settings
-where modelling, data, and product constraints meet. Outside of work, I spend
-substantial time on R and Rust interoperability, package infrastructure, and
-the broader craft of making technical projects easier to maintain.
+## Everything else
 
-Active in the [cph.rs](https://cph.rs) community, Copenhagen's monthly
-Rust meetup. Father of two.
+I love vibe coding, and I use Claude and Codex a lot. I'm active in
+[cph.rs](https://cph.rs), Copenhagen's monthly Rust meetup, where I've given
+talks about extendr and about epidemiology in Rust. I have two kids and a
+collection of custom mechanical keyboards.
 
-## Selected projects
-
-{% project_card(
-title="extendr",
-url_key="extendr",
-tags="Rust, R, FFI",
-image="images/r_extendr_logo.png",
-image_alt="extendr logo"
-) %}
-Frictionless bindings between R and Rust. I founded the project and remain a
-core maintainer of the wider tooling around the R-Rust bridge.
-{% end %}
-
-{% project_card(title="miniR", url_key="minir", tags="Rust, R, Interpreter") %}
-An R interpreter written in Rust with per-interpreter state, native C extension
-loading, and a growing compatibility corpus for real package code.
-{% end %}
-
-[More projects →](/projects/)
+If you do scientific computing in Rust, I'd like to work with you. I'm most
+interested in differential equation solvers, statistical methods, and agent-based
+and individual-based models. Write to me at [mossa@a2-ai.com](mailto:mossa@a2-ai.com).

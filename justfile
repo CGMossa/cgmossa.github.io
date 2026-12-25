@@ -1,71 +1,58 @@
 set shell := ["bash", "-cu"]
+set dotenv-filename := "versions.env"
+set dotenv-load
 
 default:
     @just --list
 
 # Live-reload dev server at http://127.0.0.1:1111
-serve:
+serve: cv-pdf
     zola serve
 
-# Build site to public/ (gitignored)
-build:
+# Build the PDF and the site into public/
+build: cv-pdf
     zola build
 
-# Validate links and config without building
-check:
+# Build static/cv.pdf from data/cv.toml
+cv-pdf:
+    typst compile cv.typ static/cv.pdf
+
+# Run before you push: tool versions, the PDF, templates and internal links
+check: versions cv-pdf
+    zola check --skip-external-links
+
+# Try the external links. Publishers often answer 403 to scripts, so open those yourself.
+links:
     zola check
+    @echo "Links in data/cv.toml that did not answer 200:"
+    @grep -oE 'https?://[^") ]+' data/cv.toml | sort -u | xargs -P 8 -I{} curl -sL -o /dev/null -m 20 -w '%{http_code} {}\n' {} | grep -v '^200' || echo none
+
+# Compare your Zola and Typst with the versions CI uses
+versions:
+    #!/usr/bin/env bash
+    ok=true
+    compare() {
+      if [[ "$2" != "$3" ]]; then
+        echo "$1: you have $2, CI uses $3"
+        ok=false
+      fi
+    }
+    compare zola "$(zola --version | cut -d' ' -f2)" "$ZOLA_VERSION"
+    compare typst "$(typst --version | cut -d' ' -f2)" "$TYPST_VERSION"
+    if ! $ok; then
+      echo "Run 'just build'. If the site still looks right, put your version in versions.env."
+      exit 1
+    fi
 
 markdownlint:
     npx --yes markdownlint-cli@0.45.0 "content/**/*.md"
 
-new-blog slug title='' description='':
+# Start a post: just new-blog my-slug "My title"
+new-blog slug title:
     #!/usr/bin/env bash
     set -euo pipefail
-
-    slug={{ quote(slug) }}
-    post_title={{ quote(title) }}
-    post_description={{ quote(description) }}
-
-    if [[ ! "$slug" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]]; then
-      echo "slug must contain lowercase letters, numbers, and single hyphens" >&2
-      exit 1
-    fi
-
-    file="content/blog/${slug}.md"
-    if [[ -e "$file" ]]; then
-      echo "$file already exists" >&2
-      exit 1
-    fi
-
-    if [[ -z "$post_title" ]]; then
-      post_title="$(printf '%s' "$slug" | tr '-' ' ' | sed -E 's/(^|[[:space:]])([[:alpha:]])/\1\U\2/g')"
-    fi
-
-    post_date="$(date +%F)"
-    toml_title="$(printf '%s' "$post_title" | sed -e 's/\\/\\\\/g' -e 's/"/\\"/g')"
-    toml_description="$(printf '%s' "$post_description" | sed -e 's/\\/\\\\/g' -e 's/"/\\"/g')"
-
-    printf '%s\n' \
-      '+++' \
-      "title = \"$toml_title\"" \
-      "date = $post_date" \
-      "description = \"$toml_description\"" \
-      'draft = true' \
-      '+++' \
-      '' > "$file"
-
-    printf 'Created %s\n' "$file"
-
-# --- CV PDF ---
-
-build_dir := ".build"
-
-# Build static/cv.pdf from content/cv/_index.md via pandoc + typst.
-# Requires: pandoc 3.x (with typst writer), typst.
-cv-pdf:
-    bash scripts/build-cv.sh
-
-# Remove the generated PDF and intermediate cv.md output.
-clean-cv-pdf:
-    rm -rf {{build_dir}}
-    rm -f static/cv.pdf
+    file="content/blog/{{ slug }}.md"
+    [[ ! -e "$file" ]] || { echo "$file already exists" >&2; exit 1; }
+    title={{ quote(title) }}
+    printf '+++\ntitle = "%s"\ndate = %s\ndescription = ""\ndraft = true\n+++\n\n' "${title//\"/\\\"}" "$(date +%F)" > "$file"
+    echo "Created $file"

@@ -1,113 +1,62 @@
 <!DOCTYPE html>
 <html lang="{{ lang }}">
-{% set show_blog_ui = config.extra.show_blog_ui | default(value=true) %}
+{% set path = current_path | default(value="/404/") %}
+{% set here = page | default(value=section | default(value={})) %}
+{% set description = here?.description or config.description %}
+{% set blog = get_section(path="blog/_index.md") %}
+{% set has_posts = blog.pages | length > 0 %}
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}{{ config.title }}{% endblock %}</title>
-  {% if page is defined and page.description %}
-  <meta name="description" content="{{ page.description }}">
-  {% elif section is defined and section.description %}
-  <meta name="description" content="{{ section.description }}">
-  {% else %}
-  <meta name="description" content="{{ config.description }}">
-  {% endif %}
+  <title>{% block title %}{{ here.title }} | {{ config.title }}{% endblock %}</title>
+  <meta name="description" content="{{ description }}">
   <meta name="theme-color" content="#511660">
-  {% set og_image = get_url(path='images/og-card.jpg') %}
-  {% set og_url = config.base_url %}
-  {% if page is defined and page.permalink %}
-    {% set og_url = page.permalink %}
-  {% elif section is defined and section.permalink %}
-    {% set og_url = section.permalink %}
-  {% elif current_url is defined %}
-    {% set og_url = current_url %}
-  {% endif %}
-  <meta property="og:title" content="{% block og_title %}{{ config.title }}{% endblock %}">
-  <meta property="og:description" content="{% if page is defined and page.description %}{{ page.description }}{% elif section is defined and section.description %}{{ section.description }}{% else %}{{ config.description }}{% endif %}">
+  <meta property="og:title" content="{{ config.title if path == "/" else here?.title or config.title }}">
+  <meta property="og:description" content="{{ description }}">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="{{ og_url }}">
-  <meta property="og:image" content="{{ og_image }}">
+  <meta property="og:url" content="{{ here?.permalink or config.base_url }}">
+  <meta property="og:image" content="{{ get_url(path='images/og-card.jpg') }}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="{{ og_image }}">
   <link rel="icon" href="{{ get_url(path='favicon.png') }}" type="image/png">
   <link rel="apple-touch-icon" href="{{ get_url(path='apple-touch-icon.png') }}">
   <link rel="stylesheet" href="{{ get_url(path='style.css', cachebust=true) }}">
-  {% if show_blog_ui %}
-  <link rel="alternate" type="application/atom+xml" title="RSS" href="{{ get_url(path='atom.xml', trailing_slash=false) }}">
-  {% endif %}
-  <script>document.documentElement.classList.add('js');</script>
+  {% if has_posts %}<link rel="alternate" type="application/atom+xml" title="Blog" href="{{ get_url(path='blog/atom.xml') }}">{% endif %}
   <script>
-    (function() {
-      var saved = localStorage.getItem('theme');
-      if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-        document.documentElement.setAttribute('data-theme', 'dark');
-      }
-    })();
+    if (localStorage.theme) document.documentElement.dataset.theme = localStorage.theme;
   </script>
 </head>
 <body>
-  <nav class="site-nav">
-    <div class="nav-inner">
-      <a class="nav-logo" href="{{ get_url(path='/') }}">Mossa</a>
-      <button class="nav-toggle" aria-label="Toggle navigation" aria-controls="site-navigation" aria-expanded="false" onclick="toggleNavigation(this)">
-        <span></span><span></span><span></span>
-      </button>
-      <div class="nav-links" id="site-navigation">
-        <a href="{{ get_url(path='/') }}" {% if current_path is defined and current_path == "/" %}class="active"{% endif %}>Home</a>
-        <a href="{{ get_url(path='@/cv/_index.md') }}" {% if current_path is defined and current_path is starting_with("/cv") %}class="active"{% endif %}>CV</a>
-        <a href="{{ get_url(path='@/projects/_index.md') }}" {% if current_path is defined and current_path is starting_with("/projects") %}class="active"{% endif %}>Projects</a>
-        {% if show_blog_ui %}
-        <a href="{{ get_url(path='@/blog/_index.md') }}" {% if current_path is defined and current_path is starting_with("/blog") %}class="active"{% endif %}>Blog</a>
-        {% endif %}
-      </div>
-      <button class="theme-toggle" aria-label="Toggle dark mode" onclick="toggleTheme()">
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-      </button>
-    </div>
-  </nav>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav aria-label="Main">
+      <a class="logo" href="{{ get_url(path='/') }}"{% if path == "/" %} aria-current="page"{% endif %}>Mossa</a>
+      <a href="{{ get_url(path='@/projects/_index.md') }}"{% if path == "/projects/" %} aria-current="page"{% endif %}>Projects</a>
+      {% if has_posts %}<a href="{{ get_url(path='@/blog/_index.md') }}"{% if path is starting_with(pat="/blog/") %} aria-current="page"{% endif %}>Blog</a>{% endif %}
+      <a href="{{ get_url(path='@/cv/_index.md') }}"{% if path == "/cv/" %} aria-current="page"{% endif %}>CV</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+    </button>
+  </header>
 
-  <main class="content">
+  <main id="main">
     {% block content %}{% endblock %}
   </main>
 
   <footer class="site-footer">
-    <div class="footer-inner">
-      {% set github_icon = get_url(path='icons/github.svg') %}
-      {% set orcid_icon = get_url(path='icons/orcid.svg') %}
-      {% set linkedin_icon = get_url(path='icons/linkedin.svg') %}
-      {% set mail_icon = get_url(path='icons/mail.svg') %}
-      <div class="footer-links">
-        <a href="mailto:{{ config.extra.contact_email }}"><img src="{{ mail_icon }}" alt="" class="link-icon">Email</a>
-        <a href="https://github.com/cgmossa" target="_blank" rel="noopener"><img src="{{ github_icon }}" alt="" class="link-icon">GitHub</a>
-        <a href="https://orcid.org/0009-0007-9297-1523" target="_blank" rel="noopener"><img src="{{ orcid_icon }}" alt="" class="link-icon">ORCID</a>
-        <a href="https://www.linkedin.com/in/cgmossa" target="_blank" rel="noopener"><img src="{{ linkedin_icon }}" alt="" class="link-icon">LinkedIn</a>
-      </div>
-      <p>&copy; {{ now() | date(format="%Y") }} Mossa Merhi Reimert</p>
-    </div>
+    <a href="mailto:{{ config.extra.email }}">Email</a>
+    <a href="{{ config.extra.github }}">GitHub</a>
+    <a href="{{ config.extra.orcid }}">ORCID</a>
+    <a href="{{ config.extra.linkedin }}">LinkedIn</a>
   </footer>
   <script>
-    function toggleNavigation(button) {
-      var isOpen = button.classList.toggle('open');
-      button.setAttribute('aria-expanded', String(isOpen));
-    }
-
-    function toggleTheme() {
-      var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-      var next = isDark ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', next);
-      localStorage.setItem('theme', next);
-    }
-
-    document.addEventListener('keydown', function(event) {
-      if (event.key !== 'Escape') return;
-      var button = document.querySelector('.nav-toggle.open');
-      if (!button) return;
-      button.classList.remove('open');
-      button.setAttribute('aria-expanded', 'false');
-      button.focus();
+    document.querySelector('.theme-toggle').addEventListener('click', function () {
+      var root = document.documentElement;
+      var dark = getComputedStyle(root).colorScheme === 'dark' ||
+        (!root.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches);
+      root.dataset.theme = localStorage.theme = dark ? 'light' : 'dark';
     });
   </script>
 </body>

@@ -1,0 +1,404 @@
+# The CV, once. templates/cv.html turns this file into /cv/, and cv.typ turns it into the PDF.
+#
+# Entries with `pdf = false`, and every `courses` list, are on the website only.
+# `note`, `points` and `text` take inline Markdown: [links](url), **bold**, *italic*, `code`.
+
+summary = "I'm a scientific software engineer at [A2-Ai](https://a2-ai.com) and a core maintainer of [extendr](https://github.com/extendr/extendr), which lets you write R packages in Rust. My PhD was on how African swine fever spreads between wild boar and domestic pigs, and under that are degrees in statistics, mathematics, and science and IT. I have also taught for years, from databases to theoretical statistics and deep learning."
+
+skills = "R, Rust, foreign function interfaces (FFI), Git and GitHub Actions, MATLAB, Python, PyTorch, C#, C and C++, Bash, Typst, statistical modelling, scientific computing, technical teaching"
+
+outside = "I have two kids and a collection of custom mechanical keyboards."
+
+[contact]
+name = "Mossa Merhi Reimert"
+location = "Copenhagen, Denmark"
+phone = "+45 25 71 13 42" # PDF only
+email = "mossa@a2-ai.com"
+site = "ministats.dev" # a real domain that Netlify proxies to this site
+github = "github.com/cgmossa"
+linkedin = "linkedin.com/in/cgmossa"
+orcid = "0009-0007-9297-1523"
+
+# --- Experience ---
+
+[[experience]]
+title = "Senior Scientific Software Engineer"
+org = "A2-Ai"
+url = "https://a2-ai.com"
+when = "2025–present"
+points = [
+  "Build scientific software out of statistical and mathematical models",
+  "Take research prototypes and turn them into tested, documented software",
+]
+photo = { src = "images/mossa-portrait-2024.png", caption = "c. 2024" }
+
+[[experience]]
+title = "Postdoctoral Researcher"
+org = "University of Copenhagen"
+when = "2024–2025"
+points = [
+  "Modelled how disease spreads, how to monitor and control it, and the economics of doing so",
+  "Wrote modelling software and R packages for applied epidemiology",
+]
+
+[[experience]]
+title = "Research Assistant"
+org = "University of Copenhagen"
+when = "2021–2022"
+points = [
+  "Worked on DigiVet, a NordForsk project on sharing registry data between authorities, stakeholders, and citizens",
+  "Sorted out which stakeholders needed what data, and improved the data the research ran on",
+  "Analysed animal movements with graph algorithms",
+]
+
+[[experience]]
+title = "Lecturer and Researcher"
+org = "Amsterdam University of Applied Sciences"
+when = "2018–2019"
+points = [
+  "Did research on the Live Game Design project together with Knowingo+",
+  "Modelled player experience with statistics and visualisation",
+]
+photo = { src = "images/mossa-portrait.png", caption = "Before the PhD, c. 2018" }
+pdf = false
+
+[[experience]]
+title = "Student Developer"
+org = "Inference Labs"
+when = "2016–2017"
+points = ["Made a serious game in Unity3D and C# that teaches the PRINCE2 project-management method"]
+pdf = false
+
+[[experience]]
+title = "Data Scientist"
+org = "SHFT ApS"
+when = "2015–2016"
+points = [
+  "Turned inertial motion-sensor data into measures of running technique",
+  "Worked with MATLAB, signal processing, sensor fusion, visualisation, and C# with Xamarin",
+]
+
+[[experience]]
+title = "Participant, Kod i Ferien"
+org = "Danish Agency for Digitisation"
+when = "2011–2012"
+points = [
+  "Took part twice in Kod i Ferien, a Danish programme much like Google Summer of Code",
+  "Planned and built a web backend with Django and NemHandel",
+  "Worked with open-government initiatives through [digitaliser.dk](https://digitaliser.dk/)",
+]
+pdf = false
+
+[[experience]]
+title = "Student Worker"
+org = "Danish Science Factory"
+when = "2010–2013"
+points = ["Planned and ran meetings, conferences, and other events", "Did data entry and administration"]
+pdf = false
+
+[[experience]]
+title = "Sales Assistant"
+org = "Netto / Dansk Supermarked"
+when = "2010"
+pdf = false
+
+# --- Education ---
+
+[[education]]
+title = "PhD in Veterinary Epidemiology"
+org = "University of Copenhagen"
+when = "2019–2024"
+points = [
+  "Modelled the spread of African swine fever between wild boar and domestic pigs",
+  "Worked with simulator-based inference, ordinary differential equations, and the places where wildlife and livestock meet",
+]
+courses = ["Epidemiology", "Spatial data analysis", "Network analysis", "Targeted maximum likelihood estimation"]
+
+[[education]]
+title = "MSc in Statistics"
+org = "University of Copenhagen"
+when = "2016–2018"
+note = "My thesis modelled neurons as Poisson processes."
+courses = [
+  "Discrete Models",
+  "Regression",
+  "Project in Statistics",
+  "Advanced Probability Theory 1",
+  "Advanced Probability Theory 2",
+  "Bayesian Statistics",
+  "Causality",
+  "Computational Statistics",
+  "Monte Carlo Methods in Insurance and Finance",
+  "Sparse Learning",
+]
+
+[[education]]
+title = "BSc in Mathematics"
+org = "University of Copenhagen"
+when = "2013–2015"
+note = "Statistics as study major."
+courses = [
+  "Discrete Mathematics",
+  "Probability Theory and Statistics",
+  "Algebra 1",
+  "Geometry 1",
+  "Analysis 2",
+  "Measures and Integrals",
+  "Statistics 1",
+  "Statistics 2",
+  "Stochastic Processes",
+  "Graphical Models",
+]
+
+[[education]]
+title = "BSc in Science and IT"
+org = "University of Copenhagen"
+when = "2010–2013"
+note = "Specialisation in computational physics."
+courses = [
+  "Introduction to Mathematics for Science",
+  "Modelling in Science",
+  "Linear Algebra in Science",
+  "Programming and Problem Solving",
+  "Analysis 0",
+  "Algorithms and Data Structures",
+  "Databases and Data Mining",
+  "Statistical Models in Science",
+  "Introduction to Numerical Analysis",
+  "Numerical Solution of Differential Equations: Finite Difference Methods",
+  "Project Course: Science and IT",
+  "Philosophy of Computer Science",
+  "Electrodynamics and Waves",
+  "Quantum Mechanics 1",
+  "Introduction to Mechanics and Relativity Theory",
+  "Classical Mechanics",
+  "Thermodynamics and Project",
+  "Electromagnetism",
+  "Analytical Mechanics and Chaos",
+  "Analysis 1",
+  "Mathematics for Physicists",
+]
+
+# --- Publications ---
+
+[[publications]]
+title = "Modelling PRRS transmission between pig herds in Denmark and prediction of interventions impact"
+venue = "Preventive Veterinary Medicine, 2025"
+url = "https://doi.org/10.1016/j.prevetmed.2025.106692"
+link = "doi:10.1016/j.prevetmed.2025.106692"
+
+[[publications]]
+title = "Choice of landscape discretisation method affects the inferred rate of spread in wildlife disease spread models"
+venue = "Journal of Theoretical Biology, 2025"
+url = "https://doi.org/10.1016/j.jtbi.2024.111963"
+link = "doi:10.1016/j.jtbi.2024.111963"
+
+[[publications]]
+title = "extendr: Frictionless bindings for R and Rust"
+venue = "Journal of Open Source Software, 2024"
+url = "https://doi.org/10.21105/joss.06394"
+link = "doi:10.21105/joss.06394"
+
+[[publications]]
+title = "Social network analysis reveals the failure of between-farm movement restrictions to reduce Salmonella transmission"
+venue = "Journal of Dairy Science, 2024"
+url = "https://doi.org/10.3168/jds.2023-24554"
+link = "doi:10.3168/jds.2023-24554"
+
+[[publications]]
+title = "Using registry data to identify individual dairy cows with abnormal patterns in routinely recorded somatic cell counts"
+venue = "Journal of Theoretical Biology, 2024"
+url = "https://doi.org/10.1016/j.jtbi.2023.111718"
+link = "doi:10.1016/j.jtbi.2023.111718"
+
+[[unpublished]]
+title = "Assessing animal disease outbreak preparedness for avian influenza and African swine fever in Europe"
+venue = "Preprint, 2026"
+url = "https://doi.org/10.2139/ssrn.7662161"
+link = "doi:10.2139/ssrn.7662161"
+
+[[unpublished]]
+title = "Assessing the Spatial and Temporal Risk of HPAIV Transmission to Danish Cattle via Wild Birds"
+venue = "Preprint, 2025"
+# v2 on purpose: later versions have another title and author list.
+url = "https://arxiv.org/abs/2504.12432v2"
+link = "arXiv:2504.12432v2"
+
+[[unpublished]]
+title = "Spatial discretisation and anonymisation in R using CORINE land cover data and the hexscape package"
+venue = "Submitted to Preventive Veterinary Medicine"
+note = "With Matt Denwood, Carlijn Bogaardt, Maya Katrin Gussmann, Carsten Thure Kirkeby, and Jess Enright."
+
+[[unpublished]]
+title = "Habitat-centric clustering of wildlife populations: methods and implications for the population dynamics of wild boar"
+venue = "In preparation for Ecological Modelling"
+note = "With Maya Katrin Gussmann, Anette Ella Boklund, Philip Rasmussen, and Matt Denwood."
+
+# --- Software ---
+
+[[software]]
+title = "extendr"
+org = "github.com/extendr/extendr"
+url = "https://github.com/extendr/extendr"
+when = "Core maintainer, 2020–present"
+note = "Write R packages in Rust. Published in [JOSS](https://doi.org/10.21105/joss.06394), with a grant from the R Consortium for better support of R's class systems."
+
+[[software]]
+title = "miniextendr"
+org = "github.com/a2-ai/miniextendr"
+url = "https://github.com/a2-ai/miniextendr"
+when = "Author, 2024–present"
+note = "My own framework for R packages with Rust inside, with ALTREP, external pointers, and the vendoring that CRAN asks for."
+
+[[software]]
+title = "hexscape"
+org = "R package"
+when = "Co-author"
+note = "Cuts up and anonymises landscapes in R using CORINE land cover data. The manuscript is submitted to Preventive Veterinary Medicine."
+
+# --- Teaching ---
+
+[[teaching]]
+title = "Teaching Assistant, Study Lab"
+org = "IT University of Copenhagen, MSc in Data Science"
+url = "https://en.itu.dk/Programmes/MSc-Programmes/Data-Science"
+when = "Autumn 2026"
+
+[[teaching]]
+title = "Artificial Neural Networks and Deep Learning"
+org = "DIS Study Abroad, Copenhagen"
+url = "https://disabroad.org/course/artificial-neural-networks-and-deep-learning/"
+when = "Spring 2025"
+note = "External lecturer. I designed and taught an upper-division course for visiting international students, from the foundations to modern architectures, with the implementation in PyTorch alongside the theory."
+
+[[teaching]]
+title = "Rcpp for Veterinary Epidemiologists"
+org = "University of Copenhagen"
+when = "Summer 2019"
+note = "Co-taught two modules of an in-house trial run of a short course."
+pdf = false
+
+[[teaching]]
+title = "Teaching Assistant"
+org = "University of Copenhagen, Mathematical Sciences and Computer Science"
+when = "2011–2018"
+note = "Exercise classes, problem sets, grading, and one-on-one help, next to my studies and other jobs. It adds up to roughly two years of work."
+courses = [
+  "Databases and Web Programming (2011)",
+  "Programming and Problem Solving (2012/2013, 2013/2014)",
+  "Databases and Data Mining (2013/2014)",
+  "Statistical Models in the Natural Sciences (2013)",
+  "Introduction to Numerical Analysis (2013)",
+  "Data Analysis (2014)",
+  "Programming and Modelling (2014/2015)",
+  "Statistics for Biochemists (2017)",
+  "Theoretical Statistics, graduate course (2018)",
+]
+
+# --- Talks and conferences ---
+
+[[talks]]
+title = "Copenhagen Rust meetup #68"
+org = "cph.rs"
+url = "https://www.meetup.com/copenhagen-rust-community/events/314868448/"
+when = "Kongens Lyngby, 28 May 2026"
+note = "Talk, 45 minutes, “The Rusty Road to Epidemiology”."
+
+[[talks]]
+title = "Typst Meetup Berlin 2026"
+url = "https://typst.app"
+org = "Typst"
+when = "Berlin, 28 February 2026"
+note = "Attended."
+pdf = false
+
+[[talks]]
+title = "Copenhagen Rust meetup #60"
+org = "cph.rs"
+url = "https://www.meetup.com/copenhagen-rust-community/events/310591727/"
+when = "Kongens Lyngby, 28 August 2025"
+note = "Talk, 45 minutes, “Rust-based R packages with extendr” ([slides](https://github.com/CGMossa/cphrs_presentation))."
+
+[[talks]]
+title = "Exploring R and Rust in Bioinformatics"
+org = "Bioconductor developer forum"
+url = "https://blog.bioconductor.org/posts/2025-07-09-developers-forum-july28/"
+when = "Online, 28 July 2025"
+note = "The extendr part, 40 minutes."
+pdf = false
+
+[[talks]]
+title = "Cascadia R Conf 2025"
+org = "cascadiarconf.org"
+url = "https://cascadiarconf.org"
+when = "Portland, OR, 20 June 2025"
+note = "Wrote the [material](https://josiahparry.github.io/rust-for-r-devs/) for two extendr workshops with Josiah Parry: [Intro to Rust for R Developers](https://cascadiarconf.org/2025/workshop/rust1/) and [Building Rust based R Packages](https://cascadiarconf.org/2025/workshop/rust2/)."
+
+[[talks]]
+title = "Scientific Computing in Rust 2024"
+org = "scientificcomputing.rs"
+url = "https://scientificcomputing.rs"
+when = "Online, 18 July 2024"
+note = "Ten-minute talk, “extendr: Frictionless bindings for R and Rust”."
+
+[[talks]]
+title = "SQuaRe group, IT University of Copenhagen"
+org = "square.itu.dk"
+url = "https://square.itu.dk/13-12-2023-talk-extendr-seamless-integration-of-r-rust-by-mossa-merhi-reimert/"
+when = "Copenhagen, 13 December 2023"
+note = "Talk, “ExtendR: Seamless integration of R & Rust”."
+pdf = false
+
+[[talks]]
+title = "GeoVet 2023"
+org = "Spatial epidemiology, geostatistics and GIS"
+when = "Silvi Marina, Italy, 20 September 2023"
+note = "Senior oral presentation, 20 minutes, “Choice of Landscape Discretisation Affects the Rate of Spread in Wildlife Disease Models”."
+
+[[talks]]
+title = "ISVEE 16"
+org = "International Symposium of Veterinary Epidemiology and Economics"
+when = "Halifax, Canada, 7–12 August 2022"
+note = "Talk, “An ecological process-based model of wild boar”."
+pdf = false
+
+[[talks]]
+title = "ModAH 2021"
+org = "Modelling in Animal Health, INRAE, Nantes"
+when = "Online, 2 July 2021"
+note = "Talk, “Influence of ecological processes within disease models”."
+pdf = false
+
+[[talks]]
+title = "Det 41. symposium i anvendt statistik"
+org = "University of Copenhagen"
+url = "https://www.statistiksymposium.dk/"
+when = "28–30 January 2019"
+note = "Attended."
+pdf = false
+
+[[talks]]
+title = "SAfJR 2019"
+org = "Survival Analysis for Junior Researchers"
+when = "2019"
+note = "Attended."
+pdf = false
+
+# --- Grants, roles, and awards ---
+
+[[recognition]]
+text = "**R Consortium ISC grant, 2025.** “extendr: Modern OOP tools”, for the vctrs/S3 and S7 support in extendr."
+
+[[recognition]]
+text = "**RSMF.** Partner-sponsored developer at A2-Ai in [Enabling the Next Generation of Contributors to R](https://blog.r-project.org/2025/12/17/rsmf-enabling-the-next-generation-of-contributors-to-r/)."
+
+[[recognition]]
+text = "**COVID-19 Datathon, 2021.** On the winning team at Aarhus, in a weekend of data analysis hosted by MIT, Imperial College London, and Aarhus University."
+
+# --- Online courses ---
+
+[[online]]
+text = "110 DataCamp courses, 9 tracks, and 37 projects in R, SQL, machine learning, and statistics ([portfolio](https://www.datacamp.com/portfolio/cgmossa))."
+
+[[online]]
+text = "The Exercism Rust track, 83 problems, reworked after review ([profile](https://exercism.org/profiles/CGMossa))."
