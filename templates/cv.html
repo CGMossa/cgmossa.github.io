@@ -42,7 +42,10 @@
 <article class="cv">
   <header>
     <h1>{{ section.title }}</h1>
-    <a class="cv-download" href="/cv.pdf" aria-label="Download the CV as a PDF"><img class="link-icon" src="/icons/pdf.svg" alt="" width="54" height="54"></a>
+    <div class="cv-downloads">
+      <a class="btn btn-outline" href="/cv.pdf" title="Two pages, for software jobs"><img class="link-icon" src="/icons/pdf.svg" alt="PDF:" width="54" height="54">Software CV</a>
+      <a class="btn btn-outline" href="/cv-academic.pdf" title="The long one, for academia"><img class="link-icon" src="/icons/pdf.svg" alt="PDF:" width="54" height="54">Academic CV</a>
+    </div>
   </header>
   <details class="toc"><summary>Jump to section</summary>{{ toc | safe }}</details>
 

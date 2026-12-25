@@ -9,15 +9,16 @@ default:
 serve: cv-pdf
     zola serve --extra-watch-path data
 
-# Build the PDF and the site into public/
+# Build the PDFs and the site into public/
 build: cv-pdf
     zola build
 
-# Build static/cv.pdf from data/cv.toml
+# Build the two CV PDFs from data/cv.toml: software (cv.pdf) and academic (cv-academic.pdf)
 cv-pdf:
-    typst compile --ignore-system-fonts --font-path fonts cv.typ static/cv.pdf
+    typst compile --root . --ignore-system-fonts --font-path fonts cv/software.typ static/cv.pdf
+    typst compile --root . --ignore-system-fonts --font-path fonts cv/academic.typ static/cv-academic.pdf
 
-# Run before you push: tool versions, the PDF, templates and internal links
+# Run before you push: tool versions, the PDFs, templates and internal links
 check: versions cv-pdf
     zola check --skip-external-links
 

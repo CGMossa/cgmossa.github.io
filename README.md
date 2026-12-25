@@ -1,6 +1,6 @@
 # cgmossa.github.io
 
-My website. It is built with [Zola](https://www.getzola.org/), and the PDF of my CV with [Typst](https://typst.app). A push to `main` puts it on <https://cgmossa.github.io>, which <https://ministats.dev> proxies.
+My website. It is built with [Zola](https://www.getzola.org/), and the PDFs of my CV with [Typst](https://typst.app). A push to `main` puts it on <https://cgmossa.github.io>, which <https://ministats.dev> proxies.
 
 ```sh
 just serve     # look at it on http://127.0.0.1:1111 while you edit
@@ -12,14 +12,21 @@ just links     # try the external links too
 
 | To change | Edit |
 |---|---|
-| The CV, both the page and the PDF | `data/cv.toml` |
+| The CV, both the page and the PDFs | `data/cv.toml` |
 | The front page | `content/_index.md` |
 | Projects | `data/projects.toml` |
-| How the CV page or the PDF looks | `templates/cv.html` or `cv.typ` |
+| How the CV page looks | `templates/cv.html` |
+| How the PDFs look | `cv/software.typ`, `cv/academic.typ`, and what they share in `cv/common.typ` |
 | The contents list next to the CV | `templates/cv.html` |
 | Colours and layout | `sass/style.scss` |
 
-`pdf = false` on a CV entry keeps it on the website and out of the PDF. The PDF fails to build if it is longer than two pages.
+There are two PDFs: `/cv.pdf` for software jobs, which has to fit on two pages, and `/cv-academic.pdf`, which can be as long as it likes. The website shows every entry, and an entry is in both PDFs unless it has one of these:
+
+| In `data/cv.toml` | Where the entry shows up |
+|---|---|
+| `pdf = "software"` | the website and the software PDF |
+| `pdf = "academic"` | the website and the academic PDF |
+| `pdf = false` | the website only |
 
 ## Writing a post
 
