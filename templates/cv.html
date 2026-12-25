@@ -43,8 +43,8 @@
   {% if s.title == "Education" %}
   <h2 id="publications">Publications</h2>
   <ul class="papers">{% for p in cv.publications %}{{ <paper p={p} /> }}{% endfor %}</ul>
-  <h3 id="unpublished">Not published yet</h3>
-  <ul class="papers">{% for p in cv.unpublished %}{{ <paper p={p} /> }}{% endfor %}</ul>
+  <h3 id="preprints">Preprints and manuscripts</h3>
+  <ul class="papers">{% for p in cv.preprints %}{{ <paper p={p} /> }}{% endfor %}</ul>
   {% endif %}
   {% endfor %}
 
