@@ -11,7 +11,7 @@ Mossa Merhi Reimert's personal website. Read `README.md` first: it has the comma
 - Zola 0.23 has no shortcodes. Reusable markup is a Tera 2 component, as in `templates/cv.html`.
 - The Blog link appears once `content/blog/` has a published post.
 - Links and assets within the site are root-relative (`/cv/`), because two domains serve the same pages. Keep `get_url` for what must be absolute, like the `og:` tags.
-- The PDF uses Libertinus Serif, which is built into Typst, so CI needs no fonts.
+- The PDF uses DejaVu Sans from `fonts/`, so it is the same on every machine and CI installs no fonts.
 - `versions.env` pins Zola and Typst for CI. Change it when the local versions move.
 - `public/` is build output. Don't edit it. To test a build, use `zola build --output-dir <somewhere else>`.
 
@@ -24,6 +24,6 @@ Mossa Merhi Reimert's personal website. Read `README.md` first: it has the comma
 
 ## Leave alone
 
-- The layout: sticky header, hero with buttons, project cards, and on the CV the contents list at the side, the blue bar along each entry, and the skill chips. It was redesigned once and Mossa wanted it back. Improve details, but don't replace it unasked.
+- The layout: sticky header, hero with buttons, project cards, and on the CV the contents list at the side, the blue bar along each entry, and the skill chips. The same goes for the PDF: teal headings with a line, dates on the right, DejaVu Sans, chips. Both were redesigned once and Mossa wanted them back. Improve details, but don't replace them unasked.
 - `ministats.dev` is a real domain. Netlify proxies it to GitHub Pages (`netlify.toml`), and it is the site link in the PDF. `base_url` stays `https://cgmossa.github.io`.
 - The arXiv link in `data/cv.toml` points at v2 on purpose. Later versions have a different title and author list.

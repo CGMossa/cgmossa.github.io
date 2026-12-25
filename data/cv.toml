@@ -270,10 +270,11 @@ note = "Cuts up and anonymises landscapes in R using CORINE land cover data. The
 # --- Teaching ---
 
 [[teaching]]
-title = "Teaching Assistant, Study Lab"
+title = "Advanced Applied Statistics"
 org = "IT University of Copenhagen, MSc in Data Science"
 url = "https://en.itu.dk/Programmes/MSc-Programmes/Data-Science"
 when = "Autumn 2026"
+note = "Teaching assistant in the Study Lab for this master's course."
 
 [[teaching]]
 title = "Artificial Neural Networks and Deep Learning"
@@ -331,7 +332,7 @@ org = "cph.rs"
 url = "https://www.meetup.com/copenhagen-rust-community/events/310591727/"
 when = "28 August 2025"
 where = "Kongens Lyngby"
-note = "Talk, 45 minutes, “Rust-based R packages with extendr” ([slides](https://github.com/CGMossa/cphrs_presentation))."
+note = "Talk, 45 minutes, “Rust-based R packages with extendr” ([slides](https://github.com/CGMossa/cph-rs-slides))."
 
 [[talks]]
 title = "Exploring R and Rust in Bioinformatics"

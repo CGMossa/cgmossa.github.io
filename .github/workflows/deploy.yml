@@ -27,7 +27,7 @@ jobs:
           curl -fsSL "https://github.com/typst/typst/releases/download/v${TYPST_VERSION}/typst-x86_64-unknown-linux-musl.tar.xz" | sudo tar xJ -C /usr/local/bin --strip-components=1 typst-x86_64-unknown-linux-musl/typst
 
       - name: Build the CV PDF
-        run: typst compile --ignore-system-fonts cv.typ static/cv.pdf
+        run: typst compile --ignore-system-fonts --font-path fonts cv.typ static/cv.pdf
 
       - name: Check templates and internal links
         run: zola check --skip-external-links
