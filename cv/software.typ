@@ -58,11 +58,7 @@
 #let sidebar(body) = place(top + left, dx: -(side + gap), block(width: side, inset: (x: 0.75cm), {
   set text(size: 8.9pt, fill: white)
   show link: set text(fill: white)
-  show heading.where(level: 2): it => block(above: 2em, below: 1em, {
-    text(font: serif, size: 12pt, weight: 700, it.body)
-    v(-0.5em)
-    line(length: 1.1cm, stroke: 1.6pt + blue)
-  })
+  show heading.where(level: 2): it => block(above: 2em, below: 1em, text(font: serif, size: 12pt, weight: 700, it.body))
   body
 }))
 
